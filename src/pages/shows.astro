@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHero from '../components/PageHero.astro';
+import Sponsors from '../components/Sponsors.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import Photo from '../components/ui/Photo.astro';
+import Icon from '../components/ui/Icon.astro';
+import Button from '../components/ui/Button.astro';
+import { shows, site, whatsappLink } from '../data/site';
+
+const gallery = [
+  { label: 'Javier saltando de un muro a otro en plena plazoleta, público alrededor grabando con el celular', cls: 'col-span-2 row-span-2' },
+  { label: 'Primer plano de la bicicleta de Biketrial en equilibrio sobre la rueda trasera', cls: '' },
+  { label: 'Niños aplaudiendo durante un show en un colegio', cls: '' },
+  { label: 'Javier pasando sobre un voluntario acostado en el piso durante un show de marca', cls: 'col-span-2' },
+];
+---
+
+<BaseLayout
+  title={`Shows de Biketrial | ${site.name}`}
+  description="Shows y grandes espectáculos deportivos de Biketrial con Javier Zapata, récord Guinness, para eventos corporativos, activaciones de marca, ferias y colegios."
+>
+  <Navbar slot="header" />
+
+  <PageHero
+    eyebrow="Shows en vivo"
+    title="Biketrial que se queda en la memoria"
+    accent="memoria"
+    intro={shows.lead}
+    image="Javier en el aire sobre una tarima con luces, público alrededor y logos de marca de fondo"
+  />
+
+  <section class="bg-ink-950 py-20 sm:py-28" aria-labelledby="shows-title">
+    <div class="container-x grid gap-14 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-5">
+        <h2 id="shows-title" class="display text-[clamp(2.4rem,5vw,4.2rem)]" data-reveal>
+          El momento más <span class="text-signal-500">comentado</span> del evento
+        </h2>
+        <p class="mt-6 text-lg leading-relaxed text-ink-300" data-reveal>{shows.intro}</p>
+        <div class="mt-8" data-reveal>
+          <Button href={whatsappLink('¡Hola, Javier! Quiero cotizar un show de Biketrial para un evento. 🚲')} icon="whatsapp" size="lg">
+            Cotizar un show
+          </Button>
+        </div>
+      </div>
+      <div class="grid auto-rows-[9rem] grid-cols-3 gap-3 sm:auto-rows-[12rem] lg:col-span-7">
+        {gallery.map((g) => <Photo label={g.label} ratio="aspect-auto" class:list={['rounded-3xl', g.cls]} data-reveal />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-bone/10 bg-ink-900 py-20 sm:py-28" aria-labelledby="occasions-title">
+    <div class="container-x">
+      <h2 id="occasions-title" class="display text-[clamp(2.4rem,5vw,4.2rem)]" data-reveal>¿Para qué eventos?</h2>
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          shows.occasions.map((o, i) => (
+            <li
+              class="rounded-3xl border border-bone/10 bg-ink-850 p-7 transition-all duration-500 ease-out-soft hover:-translate-y-1 hover:border-bone/25"
+              data-reveal
+              style={`--reveal-delay: ${i * 70}ms`}
+            >
+              <span class="numeric text-sm font-bold text-signal-400">0{i + 1}</span>
+              <p class="mt-6 font-display text-2xl font-bold">{o.title}</p>
+              <p class="mt-2 leading-relaxed text-ink-400">{o.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-16 grid gap-8 rounded-[2rem] border border-bone/10 p-8 sm:p-10 lg:grid-cols-12" data-reveal>
+        <div class="lg:col-span-4">
+          <p class="font-display text-3xl font-bold">Logística</p>
+          <p class="mt-3 text-ink-400">Lo que acordamos antes de cada presentación.</p>
+        </div>
+        <ul class="grid gap-4 sm:grid-cols-2 lg:col-span-8">
+          {
+            shows.needs.map((n) => (
+              <li class="flex items-start gap-3 text-ink-300">
+                <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-signal-500 text-white">
+                  <Icon name="check" class="size-3.5" />
+                </span>
+                {n}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Sponsors />
+  <CallToAction />
+
+  <Fragment slot="footer">
+    <Footer />
+    <WhatsAppFloat />
+  </Fragment>
+</BaseLayout>

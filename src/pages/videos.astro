@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHero from '../components/PageHero.astro';
+import VideoCard from '../components/VideoCard.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import Button from '../components/ui/Button.astro';
+import { site, videos } from '../data/site';
+
+const [featured, ...rest] = videos;
+---
+
+<BaseLayout
+  title={`Videos | ${site.name}`}
+  description="Videos de Javier Zapata: presentaciones, conferencias, récords Guinness y entrenamientos de Biketrial."
+>
+  <Navbar slot="header" />
+
+  <PageHero
+    eyebrow="Videos"
+    title="Presentaciones y entrenamientos"
+    accent="entrenamientos"
+    intro="Récords, conferencias, shows y sesiones de entrenamiento de Biketrial."
+    image="Fotograma de video: Javier saltando entre dos rocas grandes en un río, cámara lenta"
+  />
+
+  <section class="bg-ink-950 py-20 sm:py-28" aria-label="Videos">
+    <div class="container-x">
+      {featured && <VideoCard {...featured} class="mx-auto max-w-5xl" />}
+
+      <div class="mt-16 flex flex-col justify-between gap-6 border-t border-bone/10 pt-12 sm:flex-row sm:items-end">
+        <h2 class="display text-[clamp(2.2rem,4.5vw,3.6rem)]">Más videos</h2>
+        {
+          site.social.youtube ? (
+            <Button href={site.social.youtube} icon="youtube">
+              Suscríbete a mi canal
+            </Button>
+          ) : (
+            <p class="text-sm text-ink-500">Suscríbete a mi canal [enlace del canal de YouTube pendiente]</p>
+          )
+        }
+      </div>
+
+      <div class="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {rest.map((v, i) => <VideoCard {...v} data-reveal style={`--reveal-delay: ${i * 60}ms`} />)}
+      </div>
+    </div>
+  </section>
+
+  <CallToAction />
+
+  <Fragment slot="footer">
+    <Footer />
+    <WhatsAppFloat />
+  </Fragment>
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Services from '../components/Services.astro';
+import ConferenceSpotlight from '../components/ConferenceSpotlight.astro';
+import Records from '../components/Records.astro';
+import Sponsors from '../components/Sponsors.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+---
+
+<BaseLayout>
+  <Navbar slot="header" />
+
+  <!-- 1. Hero «El cielo es el límite» + cifras -->
+  <Hero />
+  <!-- 2. Acerca de mí -->
+  <About />
+  <!-- 3. Biografía · Conferencias · Shows (tarjetas del sitio actual) -->
+  <Services />
+  <!-- 4. «Una conferencia diferente, divertida y convocante» -->
+  <ConferenceSpotlight />
+  <!-- 5. Récords Guinness (pestañas «títulos») -->
+  <Records />
+  <!-- 6. Nuestros patrocinadores -->
+  <Sponsors />
+  <!-- 7. Contáctame -->
+  <CallToAction />
+
+  <Fragment slot="footer">
+    <Footer />
+    <WhatsAppFloat />
+  </Fragment>
+</BaseLayout>

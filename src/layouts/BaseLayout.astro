@@ -1,0 +1,140 @@
+---
+import '../styles/global.css';
+import { site, biography } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = `${site.name} | Récords Guinness, conferencias y shows de Biketrial`,
+  description = site.description,
+  ogImage = '/og-image.jpg',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const ogImageUrl = new URL(ogImage, Astro.site ?? site.url).href;
+const sameAs = [site.brand.url, ...Object.values(site.social).filter(Boolean)];
+
+// Datos estructurados para Google: persona (deportista y conferencista).
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  alternateName: site.shortName,
+  url: site.url,
+  description: biography.intro,
+  jobTitle: ['Deportista profesional de Biketrial', 'Conferencista motivacional'],
+  email: `mailto:${site.contact.email}`,
+  telephone: site.contact.phone,
+  nationality: { '@type': 'Country', name: 'Colombia' },
+  homeLocation: { '@type': 'Place', name: `${site.city}, ${site.country}` },
+  award: 'Récords Guinness World Records en Biketrial',
+  knowsAbout: ['Biketrial', 'BMX', 'Conferencias motivacionales'],
+  sameAs,
+};
+---
+
+<!doctype html>
+<html lang="es-CO" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#08080a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Activa las animaciones solo si hay JS (mejora progresiva). -->
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+    </script>
+  </head>
+
+  <body class="min-h-dvh overflow-x-hidden">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-bone focus:px-5 focus:py-3 focus:text-ink-950"
+    >
+      Saltar al contenido
+    </a>
+
+    <slot name="header" />
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <slot name="footer" />
+
+    <script>
+      // Revela los elementos [data-reveal] al entrar en pantalla.
+      const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+        );
+        items.forEach((el) => io.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Contadores: animan de 0 al valor de [data-count] cuando aparecen.
+      const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const format = (n: number) => n.toLocaleString('es-CO');
+      const run = (el: HTMLElement) => {
+        const target = Number(el.dataset.count);
+        if (reduce || !Number.isFinite(target)) {
+          el.textContent = format(target);
+          return;
+        }
+        const duration = 1400;
+        const start = performance.now();
+        const tick = (now: number) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 4);
+          el.textContent = format(Math.round(target * eased));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      if ('IntersectionObserver' in window) {
+        const co = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                run(entry.target as HTMLElement);
+                co.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.6 },
+        );
+        counters.forEach((el) => co.observe(el));
+      }
+    </script>
+  </body>
+</html>

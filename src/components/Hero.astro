@@ -1,0 +1,157 @@
+---
+import Button from './ui/Button.astro';
+import Photo from './ui/Photo.astro';
+import Icon from './ui/Icon.astro';
+import { site, stats, records } from '../data/site';
+
+// Altímetro: los edificios ordenados por pisos, de mayor a menor.
+const towers = records.filter((r) => r.floors).sort((a, b) => (b.floors ?? 0) - (a.floors ?? 0));
+const maxFloors = towers[0]?.floors ?? 88;
+---
+
+<section class="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink-950" aria-labelledby="hero-title">
+  <!-- Foto de fondo -->
+  <div class="absolute inset-0 -z-10">
+    <Photo
+      label="Javier Zapata en el aire sobre su bicicleta de Biketrial frente a un auditorio lleno durante una conferencia corporativa (foto horizontal, mínimo 2400 px)"
+      ratio="size-full"
+      class="hero-photo"
+      loading="eager"
+      sizes="100vw"
+      labelAt="top"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/75 to-ink-950/10"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-ink-950/60"></div>
+  </div>
+
+  <div class="container-x relative z-[2] grid flex-1 items-center gap-10 pt-32 pb-12 lg:grid-cols-[1fr_auto] lg:pt-36">
+    <div>
+      <p class="eyebrow text-ink-300" data-reveal>
+        {site.name} · {site.city}, {site.country}
+      </p>
+
+      <h1 id="hero-title" class="display mt-6 text-[clamp(3.6rem,12.5vw,11.5rem)] text-bone" data-reveal style="--reveal-delay: 80ms">
+        <span class="block">El cielo</span>
+        <span class="block">es el <span class="hero-accent text-signal-500">límite</span></span>
+      </h1>
+
+      <div class="mt-8 flex max-w-xl flex-col gap-8" data-reveal style="--reveal-delay: 160ms">
+        <p class="text-lg leading-relaxed text-ink-300 sm:text-xl">
+          Subió en bicicleta los rascacielos más altos de Latinoamérica y el mundo. Hoy lleva esa historia a tu
+          auditorio: <strong class="font-semibold text-bone">una conferencia diferente, divertida y convocante.</strong>
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <Button href="/conferencias/" size="lg">Conferencias</Button>
+          <Button href="#records" variant="ghost" size="lg" icon="trophy">Ver los récords</Button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Altímetro: pisos subidos en cada récord -->
+    <aside
+      class="relative hidden w-56 self-end rounded-3xl border border-bone/10 bg-ink-900/55 p-5 backdrop-blur-md lg:block"
+      aria-label="Pisos subidos en bicicleta en cada récord"
+      data-reveal
+      style="--reveal-delay: 260ms"
+    >
+      <div class="flex items-center justify-between">
+        <p class="eyebrow text-[0.62rem] text-ink-400">Altímetro</p>
+        <Icon name="building" class="size-4 text-ink-400" />
+      </div>
+      <ol class="mt-5 flex flex-col gap-3.5">
+        {
+          towers.map((t) => (
+            <li class="group">
+              <div class="flex items-baseline justify-between gap-3 text-xs">
+                <span class="truncate text-ink-300 transition-colors group-hover:text-bone">{t.name}</span>
+                <span class="numeric shrink-0 text-base font-bold text-bone">{t.floors}<span class="ml-0.5 text-[0.65rem] font-medium text-ink-500">P</span></span>
+              </div>
+              <div class="mt-1.5 h-1 overflow-hidden rounded-full bg-bone/10">
+                <div
+                  class="meter h-full rounded-full bg-gradient-to-r from-signal-600 to-signal-400"
+                  style={`--w: ${((t.floors ?? 0) / maxFloors) * 100}%`}
+                />
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-5 border-t border-bone/10 pt-4 text-[0.7rem] leading-snug text-ink-400">
+        Sin ascensor: escalón por escalón, sobre la bicicleta.
+      </p>
+    </aside>
+  </div>
+
+  <!-- Cifras -->
+  <div class="relative z-[2] border-t border-bone/10 bg-ink-950/60 backdrop-blur-md">
+    <dl class="container-x grid grid-cols-2 lg:grid-cols-4">
+      {
+        stats.map((s, i) => (
+          <div
+            class:list={[
+              'py-6 pr-4 sm:py-8',
+              i % 2 === 1 && 'border-l border-bone/10 pl-5 sm:pl-8',
+              i >= 2 && 'border-t border-bone/10 lg:border-t-0',
+              i === 2 && 'lg:border-l lg:pl-8',
+            ]}
+          >
+            <dt class="sr-only">{s.label}</dt>
+            <dd>
+              <p class="numeric text-[clamp(2.4rem,5vw,3.6rem)] leading-none font-extrabold text-bone">
+                <span data-count={s.value}>{s.value.toLocaleString('es-CO')}</span>
+                {s.suffix && <span class="text-[0.5em] font-semibold text-ink-400">{s.suffix}</span>}
+              </p>
+              <p class="mt-2 text-sm font-medium text-bone/85">{s.label}</p>
+              <p class="mt-0.5 hidden text-xs text-ink-400 sm:block">{s.note}</p>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<!-- Cinta con los escenarios de los récords -->
+<div class="relative overflow-hidden border-y border-bone/10 bg-signal-500 py-4 text-white" aria-hidden="true">
+  <div class="flex w-max animate-marquee gap-10 whitespace-nowrap">
+    {
+      [0, 1].map(() =>
+        records.map((r) => (
+          <span class="display flex items-center gap-10 text-2xl sm:text-3xl">
+            {r.name} · {r.city} {r.year}
+            <Icon name="bike" class="size-6 opacity-70" />
+          </span>
+        )),
+      )
+    }
+  </div>
+</div>
+
+<style>
+  .hero-accent {
+    position: relative;
+    display: inline-block;
+  }
+  .meter {
+    width: 0;
+  }
+  :global(.is-visible) .meter,
+  :global(.no-js) .meter {
+    width: var(--w);
+    transition: width 1.4s var(--ease-out-soft) 0.4s;
+  }
+  .hero-photo :global(.photo-placeholder::before) {
+    display: none;
+  }
+  .hero-photo :global(.photo-placeholder) {
+    padding-top: 6.5rem;
+    align-items: flex-end;
+    text-align: right;
+  }
+  @media (min-width: 640px) {
+    .hero-photo :global(.photo-placeholder) {
+      padding-top: 7.5rem;
+      padding-right: 3rem;
+    }
+  }
+</style>

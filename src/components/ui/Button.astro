@@ -1,0 +1,60 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'light' | 'ghost' | 'dark';
+  size?: 'md' | 'lg';
+  icon?: IconName;
+  external?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  icon,
+  external = href.startsWith('http'),
+  class: className,
+  ...rest
+} = Astro.props;
+
+const variants = {
+  primary:
+    'bg-signal-500 text-white shadow-[0_14px_40px_-14px_rgba(229,35,45,0.8)] hover:bg-signal-400 hover:shadow-[0_18px_44px_-12px_rgba(229,35,45,0.9)]',
+  light: 'bg-bone text-ink-950 hover:bg-white',
+  ghost: 'border border-bone/20 text-bone hover:border-bone/60 hover:bg-bone/[0.06]',
+  dark: 'bg-ink-950 text-bone hover:bg-ink-800',
+};
+
+const sizes = {
+  md: 'h-11 px-5 text-sm',
+  lg: 'h-14 px-7 text-[0.95rem]',
+};
+---
+
+<a
+  href={href}
+  class:list={[
+    'group inline-flex items-center justify-center gap-2.5 rounded-full font-semibold tracking-tight whitespace-nowrap',
+    'transition-all duration-300 ease-out-soft active:scale-[0.97]',
+    variants[variant],
+    sizes[size],
+    className,
+  ]}
+  {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
+  {...rest}
+>
+  {icon && <Icon name={icon} class="size-[1.15em] shrink-0" />}
+  <span><slot /></span>
+  {
+    !icon && (
+      <Icon
+        name="arrow-right"
+        class="size-[1em] shrink-0 transition-transform duration-300 ease-out-soft group-hover:translate-x-1"
+      />
+    )
+  }
+</a>
