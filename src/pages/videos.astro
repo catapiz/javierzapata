@@ -52,13 +52,13 @@ const [featured] = videos;
   </section>
 
   <!-- Galería -->
-  <section class="border-t border-bone/10 bg-ink-900 py-20 sm:py-28" aria-labelledby="gallery-title">
+  <section class="section-light border-t border-ink-950/10 py-20 sm:py-28" aria-labelledby="gallery-title">
     <div class="container-x">
       <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <h2 id="gallery-title" class="display text-[clamp(2.6rem,6vw,4.6rem)]" data-reveal>
           Galería <span class="text-signal-500">sobre ruedas</span>
         </h2>
-        <p class="max-w-sm text-ink-400" data-reveal>
+        <p class="max-w-sm text-ink-500" data-reveal>
           Calles, rocas, tarimas y aeropuertos: cualquier lugar es una zona de Biketrial. Toca una foto para verla en grande.
         </p>
       </div>
@@ -69,7 +69,7 @@ const [featured] = videos;
             <li class="mb-3 break-inside-avoid sm:mb-4" data-reveal style={`--reveal-delay: ${(i % 3) * 70}ms`}>
               <button
                 type="button"
-                class="group relative block w-full overflow-hidden rounded-2xl bg-ink-800 text-left"
+                class="group relative block w-full overflow-hidden rounded-2xl bg-bone-100 text-left"
                 data-index={i}
                 aria-label={`Ver foto: ${g.alt}`}
               >
@@ -92,7 +92,9 @@ const [featured] = videos;
       </ul>
     </div>
 
-    <!-- Visor de fotos -->
+  </section>
+
+  <!-- Visor de fotos -->
     <dialog id="lightbox" class="lightbox m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-ink-950/90 backdrop:backdrop-blur-sm" aria-label="Visor de fotos">
       <div class="relative flex h-dvh w-screen items-center justify-center p-4 sm:p-12">
         <div class="relative">
@@ -116,7 +118,7 @@ const [featured] = videos;
         </button>
       </div>
     </dialog>
-  </section>
+
 
   <CallToAction />
 

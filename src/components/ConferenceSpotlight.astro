@@ -6,7 +6,7 @@ import { conference, whatsappLink } from '../data/site';
 import fotoSalto from '../assets/images/conferencia-salto-barra.webp';
 ---
 
-<section id="conferencia" class="grain relative isolate overflow-hidden bg-ink-900 py-24 sm:py-32" aria-labelledby="talk-title">
+<section id="conferencia" class="section-light relative isolate overflow-hidden py-24 sm:py-32" aria-labelledby="talk-title">
   <div class="container-x grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
     <div class="lg:col-span-6 lg:order-2">
       <div class="relative">
@@ -21,28 +21,28 @@ import fotoSalto from '../assets/images/conferencia-salto-barra.webp';
         />
         <!-- Tarjeta flotante con la promesa -->
         <div
-          class="absolute -bottom-8 -left-2 max-w-[17rem] rounded-2xl bg-bone p-5 text-ink-950 shadow-2xl sm:-left-8"
+          class="absolute -bottom-8 -left-2 max-w-[17rem] rounded-2xl bg-ink-950 p-5 text-bone shadow-2xl sm:-left-8"
           data-reveal
           style="--reveal-delay: 200ms"
         >
-          <Icon name="mic" class="size-6 text-signal-500" />
+          <Icon name="mic" class="size-6 text-signal-400" />
           <p class="mt-3 font-display text-lg leading-tight font-bold">{conference.lead}</p>
-          <p class="mt-2 text-sm text-ink-600">Charla + demostración en vivo en bicicleta.</p>
+          <p class="mt-2 text-sm text-ink-300">Charla + demostración en vivo en bicicleta.</p>
         </div>
       </div>
     </div>
 
     <div class="lg:col-span-6 lg:order-1">
-      <p class="eyebrow text-signal-400" data-reveal>Conferencias «extremas»</p>
+      <p class="eyebrow text-signal-600" data-reveal>Conferencias «extremas»</p>
       <h2 id="talk-title" class="display mt-5 text-[clamp(3rem,7.5vw,6.2rem)]" data-reveal>
         Los obstáculos de tu equipo <span class="text-signal-500">también se saltan</span>
       </h2>
-      <p class="mt-7 max-w-xl text-lg leading-relaxed text-ink-300" data-reveal>{conference.demo}</p>
+      <p class="mt-7 max-w-xl text-lg leading-relaxed text-ink-600" data-reveal>{conference.demo}</p>
 
       <ul class="mt-9 flex flex-wrap gap-2" data-reveal aria-label="Valores de la conferencia">
         {
           conference.values.map((v) => (
-            <li class="rounded-full border border-bone/15 px-4 py-2 text-sm font-medium text-bone/90 transition-colors hover:border-signal-500 hover:text-bone">
+            <li class="rounded-full border border-ink-950/15 bg-white px-4 py-2 text-sm font-medium text-ink-800 transition-colors hover:border-signal-500 hover:text-ink-950">
               {v.name}
             </li>
           ))
@@ -53,7 +53,7 @@ import fotoSalto from '../assets/images/conferencia-salto-barra.webp';
         <Button href="/conferencias/" size="lg">Conocer la conferencia</Button>
         <Button
           href={whatsappLink('¡Hola, Javier! Quiero cotizar una conferencia para mi empresa. 🎤')}
-          variant="ghost"
+          variant="outline"
           size="lg"
           icon="whatsapp"
         >

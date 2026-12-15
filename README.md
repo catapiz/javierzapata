@@ -43,7 +43,8 @@ diferida de videos de YouTube.
     │   ├── Services.astro            # Tarjetas Conferencias · Shows · Biografía
     │   ├── ConferenceSpotlight.astro # «Una conferencia diferente, divertida y convocante»
     │   ├── Records.astro             # Récords como skyline interactivo (pestañas accesibles)
-    │   ├── Sponsors.astro            # «Nuestros patrocinadores»
+    │   ├── Sponsors.astro            # «Nuestros patrocinadores» (sección clara)
+    │   ├── Press.astro               # Franja «Ha salido en» (prensa)
     │   ├── CallToAction.astro        # «Estamos listos, hablemos» + datos de contacto
     │   ├── ContactForm.astro         # Formulario que arma el mensaje para WhatsApp o correo
     │   ├── PageHero.astro            # Encabezado de páginas internas
@@ -72,6 +73,7 @@ diferida de videos de YouTube.
 | «Javier Zapata cuartas — Comunicador social…» con fotos | `About.astro` |
 | Pestañas «títulos» (en Quién soy) | `Records.astro`, también en el inicio |
 | «Nuestros Patrocinadores» | `Sponsors.astro` |
+| (nuevo) Prensa: El Colombiano, Teleantioquia, Guinness | `Press.astro` |
 | Contáctame «Estamos listos, hablemos!» | `CallToAction.astro` + `ContactForm.astro` |
 
 ## Diseño
@@ -104,7 +106,9 @@ Las fotos están en `src/assets/images/` y los logos en `src/assets/logos/`. Ast
 - **Logo:** `logos/javier-zapata.svg` y `logos/jz-monograma.svg` están vectorizados a partir del logo original
   (`javier-zapata-original.webp`, `jz-monograma.png`), así que se ven nítidos en cualquier pantalla.
   El favicon y `apple-touch-icon.png` salen del monograma.
-- **Patrocinadores:** Sanki, Wakeup, Dzone, Mahalo, Siete y ZapataBikes usan su logo (se muestran en blanco).
+- **Patrocinadores:** Sanki, Wakeup, Dzone, Mahalo, Siete y ZapataBikes usan su logo (en negro sobre la sección clara).
+- **Prensa:** El Colombiano usa su logo; Teleantioquia y Guinness World Records van con ícono hasta tener su logo.
+- **Secciones claras y oscuras:** la clase `.section-light` (en `global.css`) pone fondo hueso y texto oscuro. Acerca de mí, el bloque de conferencia, patrocinadores, prensa y los bloques de texto de las páginas internas son claros; hero, servicios, récords, contacto y pie de página siguen oscuros.
   GW, Oakley y Maxxis siguen como texto hasta tener su archivo.
 - **Galería:** para sumar fotos, guárdalas en `src/assets/images/galeria/` y agrégalas en `src/data/gallery.ts`.
 - `logos/el-colombiano.webp` llegó con las fotos pero no se usa: no está en la lista de patrocinadores.

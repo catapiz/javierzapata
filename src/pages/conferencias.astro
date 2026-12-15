@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import PageHero from '../components/PageHero.astro';
 import Sponsors from '../components/Sponsors.astro';
+import Press from '../components/Press.astro';
 import CallToAction from '../components/CallToAction.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
@@ -31,14 +32,14 @@ import fotoParticipante from '../assets/images/conferencia-participante.webp';
   />
 
   <!-- El problema / la propuesta -->
-  <section class="bg-ink-950 py-20 sm:py-28" aria-labelledby="conf-title">
+  <section class="section-light py-20 sm:py-28" aria-labelledby="conf-title">
     <div class="container-x grid gap-14 lg:grid-cols-12">
       <div class="lg:col-span-6">
         <h2 id="conf-title" class="display text-[clamp(2.4rem,5vw,4.2rem)]" data-reveal>
           {conference.title.replace('Conferencias ', '').replace(' de Javier Zapata C.', '')}
           <span class="block text-ink-500">de Javier Zapata C.</span>
         </h2>
-        <div class="mt-8 space-y-6 text-lg leading-relaxed text-ink-300" data-reveal>
+        <div class="mt-8 space-y-6 text-lg leading-relaxed text-ink-600" data-reveal>
           {conference.paragraphs.map((p) => <p>{p}</p>)}
         </div>
       </div>
@@ -53,9 +54,9 @@ import fotoParticipante from '../assets/images/conferencia-participante.webp';
           data-reveal
         />
         <blockquote class="mt-8 border-l-2 border-signal-500 pl-6" data-reveal>
-          <p class="font-display text-2xl leading-snug font-semibold text-bone">{conference.demo}</p>
+          <p class="font-display text-2xl leading-snug font-semibold text-ink-950">{conference.demo}</p>
         </blockquote>
-        <p class="mt-6 text-lg leading-relaxed text-ink-300" data-reveal>{conference.closing}</p>
+        <p class="mt-6 text-lg leading-relaxed text-ink-600" data-reveal>{conference.closing}</p>
       </div>
     </div>
   </section>
@@ -93,11 +94,11 @@ import fotoParticipante from '../assets/images/conferencia-participante.webp';
   </section>
 
   <!-- Formatos -->
-  <section class="bg-ink-950 py-20 sm:py-28" aria-labelledby="formats-title">
+  <section class="section-light py-20 sm:py-28" aria-labelledby="formats-title">
     <div class="container-x grid gap-12 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-5">
         <h2 id="formats-title" class="display text-[clamp(2.4rem,5vw,4.2rem)]" data-reveal>Formatos</h2>
-        <p class="mt-5 max-w-md text-lg text-ink-300" data-reveal>
+        <p class="mt-5 max-w-md text-lg text-ink-600" data-reveal>
           Se adapta al tamaño del público y al objetivo del evento. Más cercano a la puesta en escena que a la práctica
           expositiva.
         </p>
@@ -111,16 +112,16 @@ import fotoParticipante from '../assets/images/conferencia-participante.webp';
         {
           conference.formats.map((f, i) => (
             <li
-              class="flex items-start gap-5 rounded-3xl border border-bone/10 bg-ink-900 p-6 transition-colors hover:border-bone/25"
+              class="flex items-start gap-5 rounded-3xl border border-ink-950/10 bg-white p-6 transition-colors hover:border-ink-950/25"
               data-reveal
               style={`--reveal-delay: ${i * 80}ms`}
             >
-              <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-signal-500/15 text-signal-400">
+              <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-signal-500/15 text-signal-600">
                 <Icon name={i === 0 ? 'mic' : i === 1 ? 'users' : 'trophy'} class="size-6" />
               </span>
               <div>
                 <p class="font-display text-xl font-bold">{f.name}</p>
-                <p class="mt-1 text-ink-400">{f.detail}</p>
+                <p class="mt-1 text-ink-500">{f.detail}</p>
               </div>
             </li>
           ))
@@ -130,6 +131,8 @@ import fotoParticipante from '../assets/images/conferencia-participante.webp';
   </section>
 
   <Sponsors />
+
+  <Press />
   <CallToAction />
 
   <Fragment slot="footer">
