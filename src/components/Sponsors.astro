@@ -1,0 +1,75 @@
+---
+/**
+ * Patrocinadores. Los logos se pintan en blanco (filtro CSS) para que la franja
+ * se vea uniforme; al pasar el cursor se iluminan.
+ * Las marcas sin archivo de logo (GW, Oakley, Maxxis) se muestran como texto.
+ */
+import { Image } from 'astro:assets';
+import { sponsors } from '../data/site';
+
+const featured = sponsors.find((s) => s.featured);
+const rest = sponsors.filter((s) => !s.featured);
+---
+
+<section id="patrocinadores" class="relative border-y border-bone/10 bg-ink-950 py-20 sm:py-24" aria-labelledby="sponsors-title">
+  <div class="container-x grid gap-10 lg:grid-cols-12 lg:items-center">
+    <div class="lg:col-span-4" data-reveal>
+      <p class="eyebrow text-signal-400">Aliados</p>
+      <h2 id="sponsors-title" class="display mt-4 text-[clamp(2.6rem,5vw,3.4rem)]">Nuestros patrocinadores</h2>
+      <p class="mt-4 max-w-sm text-ink-400">Marcas que ruedan con Javier en cada récord, show y conferencia.</p>
+    </div>
+
+    <div class="lg:col-span-8">
+      <ul class="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-bone/10 bg-bone/10 sm:grid-cols-4" data-reveal>
+        {
+          featured && (
+            <li class="col-span-2 row-span-2 flex flex-col items-center justify-center bg-ink-900 p-8 text-center">
+              <span class="font-display text-7xl font-black tracking-[-0.06em] text-bone italic sm:text-8xl" style="font-stretch: 125%">
+                {featured.name}
+              </span>
+              <span class="mt-2 text-xs tracking-[0.3em] text-ink-400 uppercase">{featured.tagline}</span>
+              <span class="mt-6 rounded-full bg-signal-500/15 px-3 py-1 text-[0.7rem] font-semibold text-signal-300">
+                Patrocinador principal
+              </span>
+            </li>
+          )
+        }
+        {
+          rest.map((s) => (
+            <li class="group flex h-28 items-center justify-center bg-ink-900 px-6 transition-colors duration-300 hover:bg-ink-850 sm:h-32">
+              {s.logo ? (
+                <Image
+                  src={s.logo}
+                  alt={s.name}
+                  height={96}
+                  class="sponsor-logo h-auto max-h-11 w-auto max-w-[8.5rem] object-contain"
+                  style={`transform: scale(${s.scale ?? 1})`}
+                />
+              ) : (
+                <span
+                  class="font-display text-lg font-extrabold tracking-tight text-ink-400 uppercase transition-colors duration-300 group-hover:text-bone sm:text-xl"
+                  style="font-stretch: 112%"
+                >
+                  {s.name}
+                </span>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sponsor-logo {
+    filter: brightness(0) invert(1);
+    opacity: 0.55;
+    transition:
+      opacity 0.3s,
+      filter 0.3s;
+  }
+  li:hover .sponsor-logo {
+    opacity: 1;
+  }
+</style>

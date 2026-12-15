@@ -1,0 +1,106 @@
+---
+import ContactForm from './ContactForm.astro';
+import Icon, { type IconName } from './ui/Icon.astro';
+import { site, whatsappLink } from '../data/site';
+
+interface Props {
+  /** En /contactame/ el título es h1 en el PageHero, aquí va como h2 */
+  id?: string;
+}
+const { id = 'contacto' } = Astro.props;
+
+const channels: { icon: IconName; label: string; value: string; href?: string }[] = [
+  { icon: 'pin', label: 'Dirección', value: site.contact.location },
+  { icon: 'mail', label: 'Correo', value: site.contact.email, href: `mailto:${site.contact.email}` },
+  { icon: 'phone', label: 'Llámanos', value: site.contact.phoneDisplay, href: `tel:${site.contact.phone}` },
+  { icon: 'whatsapp', label: 'WhatsApp', value: 'Escríbenos ahora', href: whatsappLink() },
+];
+
+const socials = (Object.entries(site.social) as [IconName, string][]).filter(([, url]) => url);
+---
+
+<section id={id} class="relative overflow-hidden bg-ink-950 py-24 sm:py-32" aria-labelledby={`${id}-title`}>
+  <!-- Resplandor rojo de fondo -->
+  <div
+    class="pointer-events-none absolute -top-40 left-1/2 h-[40rem] w-[60rem] -translate-x-1/2 rounded-full bg-signal-500/10 blur-[120px]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-x relative grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <p class="eyebrow text-signal-400" data-reveal>Contrataciones</p>
+      <h2 id={`${id}-title`} class="display mt-5 text-[clamp(3.2rem,8vw,6.6rem)]" data-reveal>
+        Estamos listos, <span class="text-signal-500">hablemos</span>
+      </h2>
+      <p class="mt-6 max-w-md text-lg leading-relaxed text-ink-300" data-reveal>
+        Conferencias, shows y presentaciones para empresas, marcas y eventos en Colombia y el exterior. Cuéntanos qué
+        tienes en mente y te respondemos con disponibilidad y propuesta.
+      </p>
+
+      <ul class="mt-10 divide-y divide-bone/10 border-y border-bone/10" data-reveal>
+        {
+          channels.map((c) => {
+            const Tag = c.href ? 'a' : 'div';
+            return (
+              <li>
+                <Tag
+                  href={c.href}
+                  {...(c.href?.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  class:list={['group flex items-center gap-4 py-4', c.href && 'transition-colors hover:text-bone']}
+                >
+                  <span class="grid size-11 shrink-0 place-items-center rounded-full border border-bone/12 text-ink-300 transition-colors group-hover:border-signal-500 group-hover:bg-signal-500 group-hover:text-white">
+                    <Icon name={c.icon} class="size-5" />
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block text-xs tracking-wide text-ink-500 uppercase">{c.label}</span>
+                    <span class="block truncate font-medium text-bone">{c.value}</span>
+                  </span>
+                  {c.href && (
+                    <Icon
+                      name="arrow-up-right"
+                      class="ml-auto size-4 text-ink-500 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-bone"
+                    />
+                  )}
+                </Tag>
+              </li>
+            );
+          })
+        }
+      </ul>
+
+      {
+        socials.length > 0 && (
+          <ul class="mt-8 flex gap-2" aria-label="Redes sociales">
+            {socials.map(([name, url]) => (
+              <li>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                  class="grid size-11 place-items-center rounded-full border border-bone/12 text-ink-300 transition-colors hover:border-bone/40 hover:text-bone"
+                >
+                  <Icon name={name} class="size-5" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    <div class="lg:col-span-7" data-reveal style="--reveal-delay: 120ms">
+      <div class="rounded-[2rem] border border-bone/10 bg-ink-900/80 p-6 shadow-2xl backdrop-blur sm:p-10">
+        <div class="mb-8 flex items-center justify-between gap-4">
+          <p class="font-display text-2xl font-bold">Cotiza tu evento</p>
+          <span class="inline-flex items-center gap-2 rounded-full bg-bone/[0.06] px-3 py-1.5 text-xs text-ink-300">
+            <span class="size-1.5 rounded-full bg-emerald-400"></span>
+            Respuesta por WhatsApp
+          </span>
+        </div>
+        <ContactForm />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,127 @@
+---
+import Button from './ui/Button.astro';
+import Photo from './ui/Photo.astro';
+import Icon from './ui/Icon.astro';
+import { site, stats, records } from '../data/site';
+import heroFoto from '../assets/images/hero-conferencia-auditorio.webp';
+
+---
+
+<section class="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink-950" aria-labelledby="hero-title">
+  <!-- Foto de fondo -->
+  <div class="absolute inset-0 -z-10">
+    <!-- En escritorio la foto arranca al 36 % para que Javier quede a la derecha del titular -->
+    <div class="absolute inset-0 lg:left-[36%]">
+      <Photo
+        src={heroFoto}
+        label="Javier Zapata sobre su bicicleta de Biketrial frente a un auditorio lleno durante una conferencia"
+        ratio="size-full"
+        class="hero-photo"
+        loading="eager"
+        sizes="(min-width: 1024px) 64vw, 100vw"
+        labelAt="top"
+      />
+      <div class="absolute inset-0 hidden bg-gradient-to-r from-ink-950 via-ink-950/45 via-30% to-transparent to-60% lg:block"></div>
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink-950/95 via-ink-950/75 to-ink-950/30 lg:hidden"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-ink-950/60"></div>
+  </div>
+
+  <div class="container-x relative z-[2] grid flex-1 items-center gap-10 pt-32 pb-12 lg:pt-36">
+    <div>
+      <p class="eyebrow text-ink-300" data-reveal>
+        {site.name} · {site.city}, {site.country}
+      </p>
+
+      <h1 id="hero-title" class="display mt-6 text-[clamp(3.6rem,12.5vw,11.5rem)] text-bone" data-reveal style="--reveal-delay: 80ms">
+        <span class="block">El cielo</span>
+        <span class="block">es el <span class="hero-accent text-signal-500">límite</span></span>
+      </h1>
+
+      <div class="mt-8 flex max-w-xl flex-col gap-8" data-reveal style="--reveal-delay: 160ms">
+        <p class="text-lg leading-relaxed text-ink-300 sm:text-xl">
+          Subió en bicicleta los rascacielos más altos de Latinoamérica y el mundo. Hoy lleva esa historia a tu
+          auditorio: <strong class="font-semibold text-bone">una conferencia diferente, divertida y convocante.</strong>
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <Button href="/conferencias/" size="lg">Conferencias</Button>
+          <Button href="#records" variant="ghost" size="lg" icon="trophy">Ver los récords</Button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Cifras -->
+  <div class="relative z-[2] border-t border-bone/10 bg-ink-950/60 backdrop-blur-md">
+    <dl class="container-x grid grid-cols-2 lg:grid-cols-4">
+      {
+        stats.map((s, i) => (
+          <div
+            class:list={[
+              'py-6 pr-4 sm:py-8',
+              i % 2 === 1 && 'border-l border-bone/10 pl-5 sm:pl-8',
+              i >= 2 && 'border-t border-bone/10 lg:border-t-0',
+              i === 2 && 'lg:border-l lg:pl-8',
+            ]}
+          >
+            <dt class="sr-only">{s.label}</dt>
+            <dd>
+              <p class="numeric text-[clamp(2.4rem,5vw,3.6rem)] leading-none font-extrabold text-bone">
+                <span data-count={s.value}>{s.value.toLocaleString('es-CO')}</span>
+                {s.suffix && <span class="text-[0.5em] font-semibold text-ink-400">{s.suffix}</span>}
+              </p>
+              <p class="mt-2 text-sm font-medium text-bone/85">{s.label}</p>
+              <p class="mt-0.5 hidden text-xs text-ink-400 sm:block">{s.note}</p>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<!-- Cinta con los escenarios de los récords -->
+<div class="relative overflow-hidden border-y border-bone/10 bg-signal-500 py-4 text-white" aria-hidden="true">
+  <div class="flex w-max animate-marquee gap-10 whitespace-nowrap">
+    {
+      [0, 1].map(() =>
+        records.map((r) => (
+          <span class="display flex items-center gap-10 text-2xl sm:text-3xl">
+            {r.name} · {r.city} {r.year}
+            <Icon name="bike" class="size-6 opacity-70" />
+          </span>
+        )),
+      )
+    }
+  </div>
+</div>
+
+<style>
+  .hero-accent {
+    position: relative;
+    display: inline-block;
+  }
+  .hero-photo :global(img) {
+    object-position: 30% 40%;
+  }
+  @media (min-width: 1024px) {
+    .hero-photo :global(img) {
+      object-position: 0% 35%;
+    }
+  }
+  .hero-photo :global(.photo-placeholder::before) {
+    display: none;
+  }
+  .hero-photo :global(.photo-placeholder) {
+    padding-top: 6.5rem;
+    align-items: flex-end;
+    text-align: right;
+  }
+  @media (min-width: 640px) {
+    .hero-photo :global(.photo-placeholder) {
+      padding-top: 7.5rem;
+      padding-right: 3rem;
+    }
+  }
+</style>

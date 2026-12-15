@@ -1,0 +1,88 @@
+---
+import Button from './ui/Button.astro';
+import Photo from './ui/Photo.astro';
+import Icon from './ui/Icon.astro';
+import { site, biography } from '../data/site';
+import fotoMirador from '../assets/images/medellin-mirador.webp';
+import fotoMontacargas from '../assets/images/salto-montacargas.webp';
+import fotoLuces from '../assets/images/parque-de-las-luces.webp';
+import fotoSkyline from '../assets/images/salto-skyline.webp';
+---
+
+<section id="quien-soy" class="relative bg-ink-950 py-24 sm:py-32" aria-labelledby="about-title">
+  <div class="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+    <!-- Mosaico de fotos (como en el sitio actual, pero en retícula editorial) -->
+    <div class="relative grid h-[30rem] grid-cols-6 grid-rows-6 gap-3 sm:h-[38rem] lg:col-span-7 lg:h-[44rem] lg:gap-4" data-reveal>
+      <Photo
+        src={fotoMirador}
+        label="Javier sobre la bicicleta en un mirador con Medellín de fondo"
+        ratio="aspect-auto"
+        class="col-span-4 row-span-4 rounded-3xl"
+        sizes="(min-width: 1024px) 38vw, 66vw"
+        position="40% 50%"
+      />
+      <Photo
+        src={fotoMontacargas}
+        label="Javier en equilibrio sobre los montacargas de una bodega, toma en contrapicado"
+        ratio="aspect-auto"
+        class="col-span-2 row-span-3 rounded-3xl"
+        sizes="(min-width: 1024px) 19vw, 33vw"
+        position="45% 40%"
+      />
+      <Photo
+        src={fotoLuces}
+        label="Javier en el Parque de las Luces (Plaza Cisneros), Medellín"
+        ratio="aspect-auto"
+        class="col-span-2 row-span-3 rounded-3xl"
+        sizes="(min-width: 1024px) 19vw, 33vw"
+        position="50% 55%"
+      />
+      <Photo
+        src={fotoSkyline}
+        label="Javier salta con la bicicleta sobre la ciudad, cielo nublado"
+        ratio="aspect-auto"
+        class="col-span-4 row-span-2 rounded-3xl"
+        sizes="(min-width: 1024px) 38vw, 66vw"
+        position="50% 30%"
+      />
+      <div
+        class="absolute -bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-bone/10 bg-ink-900/90 px-4 py-3 shadow-2xl backdrop-blur sm:left-10"
+      >
+        <span class="grid size-10 place-items-center rounded-xl bg-signal-500 text-white">
+          <Icon name="trophy" class="size-5" />
+        </span>
+        <p class="text-sm leading-tight">
+          <span class="block font-semibold text-bone">Guinness World Records</span>
+          <span class="text-ink-400">Ediciones {biography.guinnessEditions.map((e) => e.split(' ')[0]).join(', ')}</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5">
+      <p class="eyebrow text-signal-400" data-reveal>Acerca de mí</p>
+      <h2 id="about-title" class="display mt-5 text-[clamp(2.8rem,6vw,4.8rem)]" data-reveal>
+        Javier Zapata <span class="text-ink-500">Cuartas</span>
+      </h2>
+      <p class="mt-6 text-xl leading-snug font-medium text-bone" data-reveal>{site.role}</p>
+      <p class="mt-5 leading-relaxed text-ink-300" data-reveal>{biography.intro}</p>
+      <p class="mt-4 leading-relaxed text-ink-300" data-reveal>{biography.origins}</p>
+
+      <ul class="mt-8 grid grid-cols-2 gap-3 text-sm" data-reveal>
+        <li class="rounded-2xl border border-bone/10 p-4">
+          <Icon name="bike" class="size-5 text-signal-400" />
+          <p class="mt-3 font-semibold text-bone">Pionero del Biketrial</p>
+          <p class="text-ink-400">en Colombia</p>
+        </li>
+        <li class="rounded-2xl border border-bone/10 p-4">
+          <Icon name="pin" class="size-5 text-signal-400" />
+          <p class="mt-3 font-semibold text-bone">Escuela de Biketrial</p>
+          <p class="text-ink-400">en Medellín</p>
+        </li>
+      </ul>
+
+      <div class="mt-9" data-reveal>
+        <Button href="/quien-soy/" variant="light">Ver biografía completa</Button>
+      </div>
+    </div>
+  </div>
+</section>

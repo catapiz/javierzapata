@@ -1,0 +1,85 @@
+---
+/**
+ * Video de YouTube con «fachada»: muestra la miniatura y solo carga el
+ * reproductor (iframe) al hacer clic. Mantiene el sitio rápido.
+ * Sin ID todavía, muestra la foto de portada con el aviso.
+ */
+import type { ImageMetadata } from 'astro';
+import Photo from './ui/Photo.astro';
+import Icon from './ui/Icon.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  kind: string;
+  /** Portada mientras no haya ID */
+  poster?: ImageMetadata;
+  posterAlt?: string;
+  class?: string;
+}
+const { id, title, kind, poster, posterAlt = title, class: className } = Astro.props;
+---
+
+<article class:list={['group', className]}>
+  <div class="relative overflow-hidden rounded-3xl border border-bone/10 bg-ink-900">
+    {
+      id ? (
+        <button
+          type="button"
+          class="yt-facade relative block aspect-video w-full"
+          data-yt={id}
+          data-title={title}
+          aria-label={`Reproducir: ${title}`}
+        >
+          <img
+            src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+            alt=""
+            loading="lazy"
+            class="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.04]"
+          />
+          <span class="absolute inset-0 bg-ink-950/30" />
+          <span class="absolute inset-0 grid place-items-center">
+            <span class="grid size-16 place-items-center rounded-full bg-signal-500 text-white shadow-2xl transition-transform duration-300 group-hover:scale-110">
+              <Icon name="play" class="size-6 translate-x-0.5" />
+            </span>
+          </span>
+        </button>
+      ) : (
+        <Photo src={poster} label={posterAlt} ratio="aspect-video" sizes="(min-width: 1024px) 64rem, 100vw">
+          <span class="absolute inset-0 bg-ink-950/45" />
+          <span class="absolute bottom-4 left-4 z-[2] rounded-full bg-ink-950/80 px-3 py-1.5 text-xs text-ink-300 backdrop-blur">
+            Video pendiente: agrega el ID de YouTube en src/data/site.ts
+          </span>
+          <span class="absolute inset-0 z-[2] grid place-items-center">
+            <span class="grid size-16 place-items-center rounded-full border border-bone/25 bg-ink-950/40 text-bone backdrop-blur transition-all duration-300 group-hover:scale-110 group-hover:border-signal-500 group-hover:bg-signal-500">
+              <Icon name="play" class="size-6 translate-x-0.5" />
+            </span>
+          </span>
+        </Photo>
+      )
+    }
+  </div>
+  <p class="mt-4 text-xs font-medium tracking-wide text-signal-400 uppercase">{kind}</p>
+  <h3 class="mt-1 font-display text-xl font-bold">{title}</h3>
+</article>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.yt-facade').forEach((btn) => {
+    btn.addEventListener(
+      'click',
+      () => {
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&rel=0`;
+        iframe.title = btn.dataset.title ?? 'Video';
+        iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.className = 'absolute inset-0 size-full';
+        const wrap = document.createElement('div');
+        wrap.className = 'relative aspect-video w-full';
+        wrap.appendChild(iframe);
+        btn.replaceWith(wrap);
+      },
+      { once: true },
+    );
+  });
+</script>

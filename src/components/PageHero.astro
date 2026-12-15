@@ -1,0 +1,50 @@
+---
+/**
+ * Encabezado de las páginas internas (Biografía, Shows, Conferencias…).
+ */
+import Photo from './ui/Photo.astro';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  intro?: string;
+  image: string;
+  src?: ImageMetadata;
+  position?: string;
+}
+
+const { eyebrow, title, accent, intro, image, src, position } = Astro.props;
+const parts = accent && title.includes(accent) ? title.split(accent) : [title];
+---
+
+<section class="grain relative isolate overflow-hidden bg-ink-950 pt-36 pb-16 sm:pt-44 sm:pb-24">
+  <div class="absolute inset-0 -z-10">
+    <!-- En escritorio la foto ocupa la derecha para que el titular no tape a Javier -->
+    <div class="absolute inset-0 lg:left-[34%]">
+      <Photo src={src} position={position} label={image} ratio="size-full" class="page-hero-photo" loading="eager" sizes="(min-width: 1024px) 66vw, 100vw" />
+      <div class="absolute inset-0 hidden bg-gradient-to-r from-ink-950 via-ink-950/40 via-30% to-transparent to-65% lg:block"></div>
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink-950/95 via-ink-950/80 to-ink-950/35 lg:hidden"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-ink-950/40"></div>
+  </div>
+  <div class="container-x relative z-[2]">
+    <p class="eyebrow text-signal-400" data-reveal>{eyebrow}</p>
+    <h1 class="display mt-6 max-w-5xl text-[clamp(3.4rem,10vw,8.5rem)]" data-reveal style="--reveal-delay: 80ms">
+      {parts[0]}
+      {parts.length > 1 && <span class="text-signal-500">{accent}</span>}
+      {parts.length > 1 && parts[1]}
+    </h1>
+    {intro && <p class="mt-7 max-w-2xl text-lg leading-relaxed text-ink-300 sm:text-xl" data-reveal style="--reveal-delay: 160ms">{intro}</p>}
+  </div>
+</section>
+
+<style>
+  .page-hero-photo :global(.photo-placeholder::before) {
+    display: none;
+  }
+  .page-hero-photo :global(.photo-placeholder) {
+    align-items: flex-end;
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHero from '../components/PageHero.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Sponsors from '../components/Sponsors.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { site } from '../data/site';
+import fotoRetrato from '../assets/images/retrato-contacto.webp';
+---
+
+<BaseLayout
+  title={`Contáctame | ${site.name}`}
+  description="Contrata a Javier Zapata para conferencias motivacionales, shows de Biketrial y presentaciones. Medellín, Colombia."
+>
+  <Navbar slot="header" />
+
+  <PageHero
+    eyebrow="Contáctame"
+    title="Llevemos tu evento más alto"
+    accent="más alto"
+    intro="Cuéntanos la fecha, la ciudad y el tipo de público. Te respondemos con disponibilidad y propuesta."
+    image="Retrato de Javier con gafas de sol, apoyado en el manubrio de su bicicleta"
+    src={fotoRetrato}
+    position="18% 30%"
+  />
+
+  <CallToAction id="formulario" />
+  <Sponsors />
+
+  <Fragment slot="footer">
+    <Footer />
+    <WhatsAppFloat />
+  </Fragment>
+</BaseLayout>

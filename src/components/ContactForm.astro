@@ -1,0 +1,134 @@
+---
+/**
+ * Formulario de contratación. Sitio estático: no hay servidor, así que el
+ * formulario arma el mensaje y lo abre en WhatsApp (o en el correo).
+ */
+import Icon from './ui/Icon.astro';
+import { site } from '../data/site';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+const field =
+  'peer w-full rounded-xl border border-bone/12 bg-ink-950/60 px-4 pt-6 pb-2.5 text-[0.95rem] text-bone placeholder-transparent transition-colors outline-none hover:border-bone/25 focus:border-signal-500 focus:bg-ink-950';
+const label =
+  'pointer-events-none absolute top-2 left-4 text-[0.7rem] font-medium tracking-wide text-ink-400 uppercase transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:normal-case peer-placeholder-shown:tracking-normal peer-focus:top-2 peer-focus:text-[0.7rem] peer-focus:tracking-wide peer-focus:uppercase';
+---
+
+<form
+  id="booking-form"
+  class:list={['grid gap-3 sm:grid-cols-2', className]}
+  data-whatsapp={site.contact.whatsapp}
+  data-email={site.contact.email}
+  novalidate
+>
+  <fieldset class="sm:col-span-2">
+    <legend class="mb-3 text-sm font-medium text-ink-300">¿Qué necesitas?</legend>
+    <div class="flex flex-wrap gap-2">
+      {
+        ['Conferencia', 'Show de Biketrial', 'Conferencia + show', 'Otro'].map((opt, i) => (
+          <label class="cursor-pointer">
+            <input type="radio" name="tipo" value={opt} class="peer sr-only" checked={i === 0} />
+            <span class="inline-flex h-10 items-center rounded-full border border-bone/15 px-4 text-sm text-ink-300 transition-all peer-checked:border-signal-500 peer-checked:bg-signal-500 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal-400 hover:border-bone/40">
+              {opt}
+            </span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <div class="relative">
+    <input id="f-nombre" name="nombre" type="text" required autocomplete="name" placeholder="Nombre" class={field} />
+    <label for="f-nombre" class={label}>Nombre</label>
+  </div>
+  <div class="relative">
+    <input id="f-empresa" name="empresa" type="text" autocomplete="organization" placeholder="Empresa" class={field} />
+    <label for="f-empresa" class={label}>Empresa u organización</label>
+  </div>
+  <div class="relative">
+    <input id="f-ciudad" name="ciudad" type="text" placeholder="Ciudad" class={field} />
+    <label for="f-ciudad" class={label}>Ciudad del evento</label>
+  </div>
+  <div class="relative">
+    <input id="f-fecha" name="fecha" type="text" placeholder="Fecha" class={field} />
+    <label for="f-fecha" class={label}>Fecha tentativa</label>
+  </div>
+  <div class="relative sm:col-span-2">
+    <select id="f-publico" name="publico" class:list={[field, 'appearance-none pr-10']}>
+      <option value="">Sin definir</option>
+      <option>Menos de 50 personas</option>
+      <option>50 a 200 personas</option>
+      <option>200 a 500 personas</option>
+      <option>Más de 500 personas</option>
+    </select>
+    <label for="f-publico" class="pointer-events-none absolute top-2 left-4 text-[0.7rem] font-medium tracking-wide text-ink-400 uppercase">Asistentes</label>
+    <Icon name="arrow-down" class="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-ink-400" />
+  </div>
+  <div class="relative sm:col-span-2">
+    <textarea id="f-mensaje" name="mensaje" rows="3" placeholder="Mensaje" class:list={[field, 'resize-none']}></textarea>
+    <label for="f-mensaje" class={label}>Cuéntanos del evento</label>
+  </div>
+
+  <p id="form-error" class="hidden text-sm text-signal-300 sm:col-span-2" role="alert">Escribe tu nombre para continuar.</p>
+
+  <div class="mt-2 grid gap-3 sm:col-span-2 sm:grid-cols-[1fr_auto]">
+    <button
+      type="submit"
+      class="group inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-signal-500 px-7 font-semibold text-white shadow-[0_14px_40px_-14px_rgba(229,35,45,0.8)] transition-all duration-300 hover:bg-signal-400 active:scale-[0.98]"
+    >
+      <Icon name="whatsapp" class="size-5" />
+      Enviar por WhatsApp
+    </button>
+    <button
+      type="button"
+      data-send="email"
+      class="inline-flex h-14 items-center justify-center gap-2.5 rounded-full border border-bone/20 px-7 font-semibold text-bone transition-all duration-300 hover:border-bone/60 hover:bg-bone/[0.06]"
+    >
+      <Icon name="mail" class="size-5" />
+      Por correo
+    </button>
+  </div>
+  <p class="text-xs text-ink-500 sm:col-span-2">
+    Al enviar, se abre WhatsApp o tu correo con el mensaje listo. No guardamos tus datos en este sitio.
+  </p>
+</form>
+
+<script>
+  const form = document.getElementById('booking-form') as HTMLFormElement | null;
+  if (form) {
+    const error = document.getElementById('form-error');
+    const build = () => {
+      const d = new FormData(form);
+      const get = (k: string) => String(d.get(k) ?? '').trim();
+      if (!get('nombre')) {
+        error?.classList.remove('hidden');
+        (form.elements.namedItem('nombre') as HTMLInputElement)?.focus();
+        return null;
+      }
+      error?.classList.add('hidden');
+      const lines = [
+        `¡Hola, Javier! Soy ${get('nombre')}${get('empresa') ? ` de ${get('empresa')}` : ''}.`,
+        `Me interesa: ${get('tipo')}.`,
+        get('ciudad') && `Ciudad: ${get('ciudad')}`,
+        get('fecha') && `Fecha tentativa: ${get('fecha')}`,
+        get('publico') && `Asistentes: ${get('publico')}`,
+        get('mensaje') && `\n${get('mensaje')}`,
+      ].filter(Boolean);
+      return { text: lines.join('\n'), subject: `${get('tipo')} — ${get('empresa') || get('nombre')}` };
+    };
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = build();
+      if (!msg) return;
+      window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(msg.text)}`, '_blank', 'noopener');
+    });
+    form.querySelector('[data-send="email"]')?.addEventListener('click', () => {
+      const msg = build();
+      if (!msg) return;
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(msg.subject)}&body=${encodeURIComponent(msg.text)}`;
+    });
+  }
+</script>

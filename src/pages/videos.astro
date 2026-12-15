@@ -1,0 +1,168 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHero from '../components/PageHero.astro';
+import VideoCard from '../components/VideoCard.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import { site, videos } from '../data/site';
+import { gallery } from '../data/gallery';
+import fotoHero from '../assets/images/azotea-aerea.webp';
+import fotoPoster from '../assets/images/galeria/silueta.webp';
+
+const [featured] = videos;
+---
+
+<BaseLayout
+  title={`Videos y fotos | ${site.name}`}
+  description="Videos y fotos de Javier Zapata: presentaciones, conferencias, shows y entrenamientos de Biketrial."
+>
+  <Navbar slot="header" />
+
+  <PageHero
+    eyebrow="Videos"
+    title="Presentaciones y entrenamientos"
+    accent="entrenamientos"
+    intro="Récords, conferencias, shows y sesiones de entrenamiento de Biketrial."
+    image="Vista aérea de Javier con la bicicleta en el borde de la azotea de un edificio alto"
+    src={fotoHero}
+    position="15% 50%"
+  />
+
+  <section class="bg-ink-950 py-20 sm:py-28" aria-label="Video destacado">
+    <div class="container-x">
+      {featured && <VideoCard {...featured} poster={fotoPoster} posterAlt="Silueta de Javier sobre la bicicleta contra el cielo" class="mx-auto max-w-5xl" />}
+      <div class="mx-auto mt-8 flex max-w-5xl flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <p class="text-ink-400">Suscríbete a mi canal y no te pierdas los nuevos videos.</p>
+        {
+          site.social.youtube ? (
+            <Button href={site.social.youtube} icon="youtube">
+              Suscríbete a mi canal
+            </Button>
+          ) : (
+            <span class="text-sm text-ink-500">[Enlace del canal de YouTube pendiente]</span>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section class="border-t border-bone/10 bg-ink-900 py-20 sm:py-28" aria-labelledby="gallery-title">
+    <div class="container-x">
+      <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <h2 id="gallery-title" class="display text-[clamp(2.6rem,6vw,4.6rem)]" data-reveal>
+          Galería <span class="text-signal-500">sobre ruedas</span>
+        </h2>
+        <p class="max-w-sm text-ink-400" data-reveal>
+          Calles, rocas, tarimas y aeropuertos: cualquier lugar es una zona de Biketrial. Toca una foto para verla en grande.
+        </p>
+      </div>
+
+      <ul class="mt-12 columns-2 gap-3 sm:gap-4 lg:columns-3" data-gallery>
+        {
+          gallery.map((g, i) => (
+            <li class="mb-3 break-inside-avoid sm:mb-4" data-reveal style={`--reveal-delay: ${(i % 3) * 70}ms`}>
+              <button
+                type="button"
+                class="group relative block w-full overflow-hidden rounded-2xl bg-ink-800 text-left"
+                data-index={i}
+                aria-label={`Ver foto: ${g.alt}`}
+              >
+                <Image
+                  src={g.src}
+                  alt={g.alt}
+                  widths={[400, 700, g.src.width].filter((w, k, a) => w <= g.src.width && a.indexOf(w) === k)}
+                  sizes="(min-width: 1024px) 28vw, 48vw"
+                  class="h-auto w-full transition-transform duration-700 ease-out-soft group-hover:scale-[1.04]"
+                />
+                <span class="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <span class="absolute right-3 bottom-3 left-3 flex translate-y-2 items-end justify-between gap-3 opacity-0 transition-all duration-500 ease-out-soft group-hover:translate-y-0 group-hover:opacity-100">
+                  <span class="text-xs leading-snug text-bone">{g.alt}</span>
+                  <span class="shrink-0 rounded-full bg-signal-500 px-2.5 py-1 text-[0.65rem] font-semibold text-white">{g.tag}</span>
+                </span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Visor de fotos -->
+    <dialog id="lightbox" class="lightbox m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-ink-950/90 backdrop:backdrop-blur-sm" aria-label="Visor de fotos">
+      <div class="relative flex h-dvh w-screen items-center justify-center p-4 sm:p-12">
+        <div class="relative">
+          {
+            gallery.map((g, i) => (
+              <figure hidden data-slide={i}>
+                <Image src={g.src} alt={g.alt} widths={[800, g.src.width].filter((w) => w <= g.src.width)} sizes="90vw" loading="lazy" class="h-auto max-h-[80dvh] w-auto max-w-[88vw] rounded-2xl" />
+                <figcaption class="mt-4 text-center text-sm text-ink-300">{g.alt}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+        <button type="button" data-lb="prev" aria-label="Foto anterior" class="absolute top-1/2 left-3 grid size-12 -translate-y-1/2 place-items-center rounded-full border border-bone/20 bg-ink-950/60 text-bone transition-colors hover:bg-signal-500 sm:left-6">
+          <Icon name="arrow-right" class="size-5 rotate-180" />
+        </button>
+        <button type="button" data-lb="next" aria-label="Foto siguiente" class="absolute top-1/2 right-3 grid size-12 -translate-y-1/2 place-items-center rounded-full border border-bone/20 bg-ink-950/60 text-bone transition-colors hover:bg-signal-500 sm:right-6">
+          <Icon name="arrow-right" class="size-5" />
+        </button>
+        <button type="button" data-lb="close" aria-label="Cerrar" class="absolute top-4 right-4 grid size-12 place-items-center rounded-full border border-bone/20 bg-ink-950/60 text-bone transition-colors hover:bg-bone/10 sm:top-6 sm:right-6">
+          <Icon name="close" class="size-5" />
+        </button>
+      </div>
+    </dialog>
+  </section>
+
+  <CallToAction />
+
+  <Fragment slot="footer">
+    <Footer />
+    <WhatsAppFloat />
+  </Fragment>
+</BaseLayout>
+
+<style>
+  .lightbox[open] {
+    animation: lb-in 0.35s var(--ease-out-soft);
+  }
+  @keyframes lb-in {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+</style>
+
+<script>
+  const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-slide]'));
+  let current = 0;
+  const show = (i: number) => {
+    current = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => (s.hidden = k !== current));
+    // Carga la foto visible (y la siguiente) al momento: las demás siguen diferidas.
+    [current, (current + 1) % slides.length].forEach((k) => {
+      const img = slides[k]?.querySelector('img');
+      if (img) img.loading = 'eager';
+    });
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-gallery] [data-index]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      show(Number(btn.dataset.index));
+      dialog?.showModal();
+    });
+  });
+  dialog?.querySelector('[data-lb="prev"]')?.addEventListener('click', () => show(current - 1));
+  dialog?.querySelector('[data-lb="next"]')?.addEventListener('click', () => show(current + 1));
+  dialog?.querySelector('[data-lb="close"]')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog || (e.target as HTMLElement).classList.contains('h-dvh')) dialog.close();
+  });
+  dialog?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+</script>

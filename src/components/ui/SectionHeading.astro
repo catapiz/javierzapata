@@ -1,0 +1,73 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  /** Palabra o frase del título que va resaltada en rojo */
+  accent?: string;
+  intro?: string;
+  align?: 'left' | 'center';
+  as?: 'h1' | 'h2';
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  accent,
+  intro,
+  align = 'left',
+  as: Tag = 'h2',
+  tone = 'dark',
+  class: className,
+} = Astro.props;
+
+// Divide el título para pintar el acento sin usar set:html.
+const parts = accent && title.includes(accent) ? title.split(accent) : [title];
+---
+
+<div
+  class:list={[
+    'max-w-3xl',
+    align === 'center' && 'mx-auto text-center',
+    className,
+  ]}
+  data-reveal
+>
+  {
+    eyebrow && (
+      <p
+        class:list={[
+          'eyebrow mb-5',
+          tone === 'dark' ? 'text-signal-400' : 'text-signal-600',
+          align === 'center' && 'justify-center',
+        ]}
+      >
+        {eyebrow}
+      </p>
+    )
+  }
+  <Tag
+    class:list={[
+      'display text-[clamp(2.6rem,6.4vw,5.4rem)]',
+      tone === 'dark' ? 'text-bone' : 'text-ink-950',
+    ]}
+  >
+    {parts[0]}
+    {parts.length > 1 && <span class="text-signal-500">{accent}</span>}
+    {parts.length > 1 && parts[1]}
+  </Tag>
+  {
+    intro && (
+      <p
+        class:list={[
+          'mt-6 max-w-2xl text-lg leading-relaxed',
+          tone === 'dark' ? 'text-ink-300' : 'text-ink-600',
+          align === 'center' && 'mx-auto',
+        ]}
+      >
+        {intro}
+      </p>
+    )
+  }
+</div>

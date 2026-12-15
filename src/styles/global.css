@@ -1,0 +1,175 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/standard.css';
+@import '@fontsource-variable/archivo/standard-italic.css';
+@import '@fontsource-variable/inter';
+
+/* ------------------------------------------------------------------
+   Sistema visual Javier Zapata
+   Fondo tinta casi negro, hueso cálido para el texto y un solo acento:
+   el rojo de su uniforme de competencia. Un azul cielo aparece solo
+   como detalle («El cielo es el límite»).
+   Tipografía: Archivo variable (ancho condensado para titulares
+   atléticos) + Inter para lectura.
+------------------------------------------------------------------- */
+@theme {
+  --font-display: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-950: #08080a;
+  --color-ink-900: #0e0e11;
+  --color-ink-850: #141418;
+  --color-ink-800: #1b1b21;
+  --color-ink-700: #2a2a32;
+  --color-ink-600: #3c3c46;
+  --color-ink-500: #6c6c78;
+  --color-ink-400: #8d8d98;
+  --color-ink-300: #b3b3bc;
+
+  --color-bone: #f4f1ea;
+  --color-bone-100: #ece8de;
+  --color-bone-200: #ddd7c9;
+
+  --color-signal-300: #ff8a8f;
+  --color-signal-400: #ff4d55;
+  --color-signal-500: #e5232d;
+  --color-signal-600: #c11820;
+  --color-signal-900: #3d0709;
+
+  --color-sky-300: #a9d4ff;
+  --color-sky-500: #4c9dff;
+
+  --radius-4xl: 2rem;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-rise: rise 2.4s var(--ease-out-soft) infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes rise {
+    0% { transform: translateY(8px); opacity: 0; }
+    40% { opacity: 1; }
+    100% { transform: translateY(-8px); opacity: 0; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-bone antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-balance;
+  }
+
+  p { @apply text-pretty; }
+
+  ::selection {
+    @apply bg-signal-500 text-bone;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-signal-400;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Titular atlético: Archivo condensado, mayúsculas, interlineado apretado */
+  .display {
+    font-family: var(--font-display);
+    font-stretch: 72%;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+  }
+  .display-italic {
+    font-style: italic;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 font-display text-[0.72rem] font-semibold tracking-[0.22em] uppercase;
+    font-stretch: 110%;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply block h-px w-6 bg-current opacity-60;
+  }
+
+  /* Números tabulares con estilo de marcador */
+  .numeric {
+    font-family: var(--font-display);
+    font-stretch: 80%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Grano sutil para que los planos oscuros no se vean «digitales» */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Retícula técnica de fondo (planos de edificio) */
+  .blueprint {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Animación de entrada al hacer scroll (progresiva: sin JS todo es visible)
+------------------------------------------------------------------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s var(--ease-out-soft),
+    transform 0.9s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

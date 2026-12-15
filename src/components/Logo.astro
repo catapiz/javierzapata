@@ -1,0 +1,30 @@
+---
+/**
+ * Logotipo original «JZ javier zapata», vectorizado a SVG
+ * (src/assets/logos/javier-zapata.svg). Toma el color del texto (currentColor).
+ */
+import logoSvg from '../assets/logos/javier-zapata.svg?raw';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<a
+  href="/"
+  class:list={['group inline-flex flex-col justify-center text-bone', className]}
+  aria-label="Javier Zapata, ir al inicio"
+>
+  <span class="logo-mark block h-9 w-auto transition-colors duration-300 group-hover:text-white sm:h-10" set:html={logoSvg} />
+  <span class="mt-1 hidden pl-[0.2rem] text-[0.58rem] font-medium tracking-[0.26em] text-ink-400 uppercase sm:block">
+    Biketrial · Récords Guinness
+  </span>
+</a>
+
+<style>
+  .logo-mark :global(svg) {
+    height: 100%;
+    width: auto;
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+import Button from './ui/Button.astro';
+import Photo from './ui/Photo.astro';
+import Icon from './ui/Icon.astro';
+import { conference, whatsappLink } from '../data/site';
+import fotoSalto from '../assets/images/conferencia-salto-barra.webp';
+---
+
+<section id="conferencia" class="grain relative isolate overflow-hidden bg-ink-900 py-24 sm:py-32" aria-labelledby="talk-title">
+  <div class="container-x grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+    <div class="lg:col-span-6 lg:order-2">
+      <div class="relative">
+        <Photo
+          src={fotoSalto}
+          label="Javier salta con la bicicleta sobre una barra frente al público de una conferencia"
+          ratio="aspect-[5/6]"
+          class="rounded-[2rem]"
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          position="50% 30%"
+          data-reveal
+        />
+        <!-- Tarjeta flotante con la promesa -->
+        <div
+          class="absolute -bottom-8 -left-2 max-w-[17rem] rounded-2xl bg-bone p-5 text-ink-950 shadow-2xl sm:-left-8"
+          data-reveal
+          style="--reveal-delay: 200ms"
+        >
+          <Icon name="mic" class="size-6 text-signal-500" />
+          <p class="mt-3 font-display text-lg leading-tight font-bold">{conference.lead}</p>
+          <p class="mt-2 text-sm text-ink-600">Charla + demostración en vivo en bicicleta.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6 lg:order-1">
+      <p class="eyebrow text-signal-400" data-reveal>Conferencias «extremas»</p>
+      <h2 id="talk-title" class="display mt-5 text-[clamp(3rem,7.5vw,6.2rem)]" data-reveal>
+        Los obstáculos de tu equipo <span class="text-signal-500">también se saltan</span>
+      </h2>
+      <p class="mt-7 max-w-xl text-lg leading-relaxed text-ink-300" data-reveal>{conference.demo}</p>
+
+      <ul class="mt-9 flex flex-wrap gap-2" data-reveal aria-label="Valores de la conferencia">
+        {
+          conference.values.map((v) => (
+            <li class="rounded-full border border-bone/15 px-4 py-2 text-sm font-medium text-bone/90 transition-colors hover:border-signal-500 hover:text-bone">
+              {v.name}
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-10 flex flex-wrap gap-3" data-reveal>
+        <Button href="/conferencias/" size="lg">Conocer la conferencia</Button>
+        <Button
+          href={whatsappLink('¡Hola, Javier! Quiero cotizar una conferencia para mi empresa. 🎤')}
+          variant="ghost"
+          size="lg"
+          icon="whatsapp"
+        >
+          Cotizar por WhatsApp
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

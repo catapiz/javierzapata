@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Button from '../components/ui/Button.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title={`Página no encontrada | ${site.name}`} description="La página que buscas no existe.">
+  <Navbar slot="header" />
+
+  <section class="blueprint grid min-h-[80svh] place-items-center bg-ink-950 pt-28 pb-20">
+    <div class="container-x text-center">
+      <p class="numeric text-[clamp(7rem,28vw,18rem)] leading-none font-black text-ink-800">404</p>
+      <h1 class="display -mt-6 text-[clamp(2.4rem,6vw,4.4rem)]">
+        Este piso <span class="text-signal-500">no existe</span>
+      </h1>
+      <p class="mx-auto mt-5 max-w-md text-lg text-ink-400">
+        Puede que la página haya cambiado de dirección. Vuelve al inicio y sigue subiendo.
+      </p>
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <Button href="/">Volver al inicio</Button>
+        <Button href="/contactame/" variant="ghost">Contáctame</Button>
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>
