@@ -10,6 +10,8 @@ import Photo from '../components/ui/Photo.astro';
 import Icon from '../components/ui/Icon.astro';
 import Button from '../components/ui/Button.astro';
 import { conference, site, whatsappLink } from '../data/site';
+import fotoHero from '../assets/images/conferencia-salto-auditorio.webp';
+import fotoParticipante from '../assets/images/conferencia-participante.webp';
 ---
 
 <BaseLayout
@@ -23,7 +25,9 @@ import { conference, site, whatsappLink } from '../data/site';
     title="Conferencias extremas"
     accent="extremas"
     intro={conference.lead}
-    image="Javier en tarima con su camiseta de competencia roja y negra y micrófono en mano, frente a un auditorio de más de 300 personas"
+    image="Javier salta con la bicicleta en un salón de conferencias frente al público"
+    src={fotoHero}
+    position="20% 50%"
   />
 
   <!-- El problema / la propuesta -->
@@ -40,8 +44,11 @@ import { conference, site, whatsappLink } from '../data/site';
       </div>
       <div class="lg:col-span-6">
         <Photo
-          label="Javier saltando con la bicicleta sobre una barra de PVC en medio del auditorio, el público mirando desde las sillas"
+          src={fotoParticipante}
+          label="Un asistente se sube a la bicicleta de Javier durante una conferencia, el público ríe"
           ratio="aspect-[4/3]"
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          position="20% 50%"
           class="rounded-[2rem]"
           data-reveal
         />

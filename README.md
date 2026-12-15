@@ -15,13 +15,18 @@ diferida de videos de YouTube.
 ├── astro.config.mjs           # Astro estático + Tailwind 4 (plugin de Vite)
 ├── public/
 │   ├── _headers               # Cabeceras de seguridad y caché para Cloudflare Pages
-│   ├── favicon.svg
+│   ├── favicon.svg            # Monograma JZ
+│   ├── apple-touch-icon.png
 │   ├── og-image.jpg           # Imagen para compartir en redes (1200×630)
 │   └── robots.txt
 └── src/
+    ├── assets/
+    │   ├── images/            # Fotos (optimizadas al compilar); galeria/ para la página de videos
+    │   └── logos/             # Logo JZ vectorizado, monograma y logos de patrocinadores
     ├── data/
-    │   └── site.ts            # TODO el contenido: contacto, navegación, biografía, récords,
-    │                          # conferencias, shows, patrocinadores, videos
+    │   ├── site.ts            # TODO el contenido: contacto, navegación, biografía, récords,
+    │   │                      # conferencias, shows, patrocinadores, videos
+    │   └── gallery.ts         # Fotos de la galería con su texto alternativo
     ├── layouts/
     │   └── BaseLayout.astro   # <head>, SEO, Open Graph, JSON-LD (Person), slots header/main/footer,
     │                          # animaciones de entrada y contadores
@@ -78,23 +83,33 @@ diferida de videos de YouTube.
 - **Microinteracciones:** entrada al hacer scroll, contadores animados, barras del altímetro, edificios
   del skyline que crecen, tarjetas con zoom suave. Todo respeta `prefers-reduced-motion`.
 
-## Fotos: marcadores `[IMAGEN: …]`
+## Fotos y logos
 
-Ninguna foto está incluida todavía. Cada lugar donde va una foto muestra un marcador con la
-descripción exacta de la toma (visible desde tablet en adelante). Para poner la foto real:
+Las fotos están en `src/assets/images/` y los logos en `src/assets/logos/`. Astro las optimiza al compilar
+(WebP/AVIF y varios tamaños), así que conviene guardar siempre el archivo en la mejor calidad disponible.
 
-1. Guarda el archivo en `src/assets/images/` (JPG o PNG grande; Astro genera AVIF/WebP y tamaños).
-2. Impórtalo en el componente y pásalo a `Photo`:
+| Dónde | Archivo |
+| --- | --- |
+| Inicio · hero | `hero-conferencia-auditorio.webp` |
+| Inicio · Acerca de mí (mosaico) | `medellin-mirador`, `salto-montacargas`, `parque-de-las-luces`, `salto-skyline` |
+| Inicio · tarjetas Conferencias / Shows / Biografía | `conferencia-distancia`, `shows-cerveceria`, `biografia-salto-roca` (en `site.ts`) |
+| Inicio · bloque de conferencia | `conferencia-salto-barra.webp` |
+| Récords (inicio y biografía) | `salto-azotea.webp` |
+| Biografía | `biografia-calle` (encabezado), `biografia-puente` |
+| Conferencias | `conferencia-salto-auditorio` (encabezado), `conferencia-participante` |
+| Shows | `shows-carpa` (encabezado), `shows-tarima-jz`, `shows-plazoleta`, `shows-publico-mesas`, `shows-salto-voluntario` |
+| Videos | `azotea-aerea` (encabezado), `galeria/silueta` (portada del video), galería con todo `galeria/` |
+| Contáctame | `retrato-contacto.webp` |
 
-```astro
----
-import heroFoto from '../assets/images/hero-auditorio.jpg';
----
-<Photo src={heroFoto} label="Javier en el aire frente a un auditorio…" ratio="size-full" />
-```
+- **Logo:** `logos/javier-zapata.svg` y `logos/jz-monograma.svg` están vectorizados a partir del logo original
+  (`javier-zapata-original.webp`, `jz-monograma.png`), así que se ven nítidos en cualquier pantalla.
+  El favicon y `apple-touch-icon.png` salen del monograma.
+- **Patrocinadores:** Sanki, Wakeup, Dzone, Mahalo, Siete y ZapataBikes usan su logo (se muestran en blanco).
+  GW, Oakley y Maxxis siguen como texto hasta tener su archivo.
+- **Galería:** para sumar fotos, guárdalas en `src/assets/images/galeria/` y agrégalas en `src/data/gallery.ts`.
+- `logos/el-colombiano.webp` llegó con las fotos pero no se usa: no está en la lista de patrocinadores.
 
-Las fotos de los récords y servicios se describen en `src/data/site.ts` (campo `image`).
-Los patrocinadores se muestran como logotipos tipográficos hasta tener los SVG oficiales.
+`Photo.astro` sigue aceptando fotos sin archivo: si no recibe `src`, pinta un marcador `[IMAGEN: …]`.
 
 ## Desarrollo
 
@@ -147,4 +162,7 @@ títulos de los videos de ejemplo.
   tenga WhatsApp (si no, cambiar `contact.whatsapp` en `site.ts`).
 - **Redes sociales y canal de YouTube:** el sitio actual muestra íconos pero no se pudieron leer los enlaces.
   Se agregan en `site.social`; los íconos aparecen solos cuando tienen URL.
-- **Videos:** agregar el ID de YouTube de cada video en `videos` (`site.ts`).
+- **Videos:** agregar el ID de YouTube del video destacado en `videos` (`site.ts`).
+- **Fotos de cada récord:** no hay fotos de los ascensos (Coltejer, Colpatria, Jin Mao…). Si existen,
+  se pueden agregar a la ficha de cada récord.
+- **Logos de GW, Oakley y Maxxis.**

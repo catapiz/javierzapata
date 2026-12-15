@@ -1,9 +1,10 @@
 ---
 /**
- * Patrocinadores. Mientras no estén los logos en SVG, cada marca se muestra
- * como logotipo tipográfico.
- * [IMAGEN: logos oficiales en SVG monocromo blanco de GW, Oakley, Maxxis, Sanki, Wakeup, Dzone, Mahalo, Siete y ZapataBikes]
+ * Patrocinadores. Los logos se pintan en blanco (filtro CSS) para que la franja
+ * se vea uniforme; al pasar el cursor se iluminan.
+ * Las marcas sin archivo de logo (GW, Oakley, Maxxis) se muestran como texto.
  */
+import { Image } from 'astro:assets';
 import { sponsors } from '../data/site';
 
 const featured = sponsors.find((s) => s.featured);
@@ -35,13 +36,23 @@ const rest = sponsors.filter((s) => !s.featured);
         }
         {
           rest.map((s) => (
-            <li class="group flex h-28 items-center justify-center bg-ink-900 px-4 transition-colors duration-300 hover:bg-ink-850 sm:h-32">
-              <span
-                class="font-display text-lg font-extrabold tracking-tight text-ink-400 uppercase transition-colors duration-300 group-hover:text-bone sm:text-xl"
-                style="font-stretch: 112%"
-              >
-                {s.name}
-              </span>
+            <li class="group flex h-28 items-center justify-center bg-ink-900 px-6 transition-colors duration-300 hover:bg-ink-850 sm:h-32">
+              {s.logo ? (
+                <Image
+                  src={s.logo}
+                  alt={s.name}
+                  height={96}
+                  class="sponsor-logo h-auto max-h-11 w-auto max-w-[8.5rem] object-contain"
+                  style={`transform: scale(${s.scale ?? 1})`}
+                />
+              ) : (
+                <span
+                  class="font-display text-lg font-extrabold tracking-tight text-ink-400 uppercase transition-colors duration-300 group-hover:text-bone sm:text-xl"
+                  style="font-stretch: 112%"
+                >
+                  {s.name}
+                </span>
+              )}
             </li>
           ))
         }
@@ -49,3 +60,16 @@ const rest = sponsors.filter((s) => !s.featured);
     </div>
   </div>
 </section>
+
+<style>
+  .sponsor-logo {
+    filter: brightness(0) invert(1);
+    opacity: 0.55;
+    transition:
+      opacity 0.3s,
+      filter 0.3s;
+  }
+  li:hover .sponsor-logo {
+    opacity: 1;
+  }
+</style>

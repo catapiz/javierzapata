@@ -3,28 +3,31 @@ import Button from './ui/Button.astro';
 import Photo from './ui/Photo.astro';
 import Icon from './ui/Icon.astro';
 import { site, stats, records } from '../data/site';
+import heroFoto from '../assets/images/hero-conferencia-auditorio.webp';
 
-// Altímetro: los edificios ordenados por pisos, de mayor a menor.
-const towers = records.filter((r) => r.floors).sort((a, b) => (b.floors ?? 0) - (a.floors ?? 0));
-const maxFloors = towers[0]?.floors ?? 88;
 ---
 
 <section class="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink-950" aria-labelledby="hero-title">
   <!-- Foto de fondo -->
   <div class="absolute inset-0 -z-10">
-    <Photo
-      label="Javier Zapata en el aire sobre su bicicleta de Biketrial frente a un auditorio lleno durante una conferencia corporativa (foto horizontal, mínimo 2400 px)"
-      ratio="size-full"
-      class="hero-photo"
-      loading="eager"
-      sizes="100vw"
-      labelAt="top"
-    />
-    <div class="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/75 to-ink-950/10"></div>
+    <!-- En escritorio la foto arranca al 36 % para que Javier quede a la derecha del titular -->
+    <div class="absolute inset-0 lg:left-[36%]">
+      <Photo
+        src={heroFoto}
+        label="Javier Zapata sobre su bicicleta de Biketrial frente a un auditorio lleno durante una conferencia"
+        ratio="size-full"
+        class="hero-photo"
+        loading="eager"
+        sizes="(min-width: 1024px) 64vw, 100vw"
+        labelAt="top"
+      />
+      <div class="absolute inset-0 hidden bg-gradient-to-r from-ink-950 via-ink-950/45 via-30% to-transparent to-60% lg:block"></div>
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink-950/95 via-ink-950/75 to-ink-950/30 lg:hidden"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-ink-950/60"></div>
   </div>
 
-  <div class="container-x relative z-[2] grid flex-1 items-center gap-10 pt-32 pb-12 lg:grid-cols-[1fr_auto] lg:pt-36">
+  <div class="container-x relative z-[2] grid flex-1 items-center gap-10 pt-32 pb-12 lg:pt-36">
     <div>
       <p class="eyebrow text-ink-300" data-reveal>
         {site.name} · {site.city}, {site.country}
@@ -47,39 +50,6 @@ const maxFloors = towers[0]?.floors ?? 88;
       </div>
     </div>
 
-    <!-- Altímetro: pisos subidos en cada récord -->
-    <aside
-      class="relative hidden w-56 self-end rounded-3xl border border-bone/10 bg-ink-900/55 p-5 backdrop-blur-md lg:block"
-      aria-label="Pisos subidos en bicicleta en cada récord"
-      data-reveal
-      style="--reveal-delay: 260ms"
-    >
-      <div class="flex items-center justify-between">
-        <p class="eyebrow text-[0.62rem] text-ink-400">Altímetro</p>
-        <Icon name="building" class="size-4 text-ink-400" />
-      </div>
-      <ol class="mt-5 flex flex-col gap-3.5">
-        {
-          towers.map((t) => (
-            <li class="group">
-              <div class="flex items-baseline justify-between gap-3 text-xs">
-                <span class="truncate text-ink-300 transition-colors group-hover:text-bone">{t.name}</span>
-                <span class="numeric shrink-0 text-base font-bold text-bone">{t.floors}<span class="ml-0.5 text-[0.65rem] font-medium text-ink-500">P</span></span>
-              </div>
-              <div class="mt-1.5 h-1 overflow-hidden rounded-full bg-bone/10">
-                <div
-                  class="meter h-full rounded-full bg-gradient-to-r from-signal-600 to-signal-400"
-                  style={`--w: ${((t.floors ?? 0) / maxFloors) * 100}%`}
-                />
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-      <p class="mt-5 border-t border-bone/10 pt-4 text-[0.7rem] leading-snug text-ink-400">
-        Sin ascensor: escalón por escalón, sobre la bicicleta.
-      </p>
-    </aside>
   </div>
 
   <!-- Cifras -->
@@ -132,13 +102,13 @@ const maxFloors = towers[0]?.floors ?? 88;
     position: relative;
     display: inline-block;
   }
-  .meter {
-    width: 0;
+  .hero-photo :global(img) {
+    object-position: 30% 40%;
   }
-  :global(.is-visible) .meter,
-  :global(.no-js) .meter {
-    width: var(--w);
-    transition: width 1.4s var(--ease-out-soft) 0.4s;
+  @media (min-width: 1024px) {
+    .hero-photo :global(img) {
+      object-position: 0% 35%;
+    }
   }
   .hero-photo :global(.photo-placeholder::before) {
     display: none;

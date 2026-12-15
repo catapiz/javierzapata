@@ -6,6 +6,17 @@
  * los componentes lo pintan solos.
  */
 
+import type { ImageMetadata } from 'astro';
+import fotoConferencias from '../assets/images/conferencia-distancia.webp';
+import fotoShows from '../assets/images/shows-cerveceria.webp';
+import fotoBiografia from '../assets/images/biografia-salto-roca.webp';
+import logoDzone from '../assets/logos/dzone.webp';
+import logoMahalo from '../assets/logos/mahalo.webp';
+import logoSanki from '../assets/logos/sanki.webp';
+import logoSiete from '../assets/logos/siete.png';
+import logoWakeup from '../assets/logos/wakeup.webp';
+import logoZapataBikes from '../assets/logos/zapatabikes.svg';
+
 export const site = {
   name: 'Javier Zapata Cuartas',
   shortName: 'Javier Zapata',
@@ -103,8 +114,6 @@ export interface RecordClimb {
   time: string;
   highlight?: string;
   note?: string;
-  /** Descripción de la foto que debe ir en la tarjeta */
-  image: string;
 }
 
 export const records: RecordClimb[] = [
@@ -119,7 +128,6 @@ export const records: RecordClimb[] = [
     floors: 38,
     time: '23 min 17 s',
     highlight: 'El ícono de Medellín',
-    image: 'Javier subiendo en bicicleta las escaleras del Edificio Coltejer, Medellín, 1999',
   },
   {
     id: 'colpatria',
@@ -132,7 +140,6 @@ export const records: RecordClimb[] = [
     floors: 48,
     time: '43 min 26 s',
     highlight: 'El rascacielos más alto de Colombia en su momento',
-    image: 'Javier en la Torre Colpatria de Bogotá con su bicicleta de Biketrial, año 2000',
   },
   {
     id: 'parque-central',
@@ -145,7 +152,6 @@ export const records: RecordClimb[] = [
     floors: 55,
     time: '1 h 05 min',
     highlight: 'Primer récord fuera de Colombia',
-    image: 'Torre Parque Central de Caracas con Javier y su bicicleta en primer plano, 2001',
   },
   {
     id: 'torre-mayor',
@@ -158,7 +164,6 @@ export const records: RecordClimb[] = [
     floors: 60,
     time: '1 h 38 min',
     highlight: 'El rascacielos más alto de Latinoamérica',
-    image: 'Javier en la cima de la Torre Mayor, Ciudad de México, 2003',
   },
   {
     id: 'jin-mao',
@@ -172,7 +177,6 @@ export const records: RecordClimb[] = [
     time: '1 h 31 min',
     highlight: 'Apertura del año olímpico',
     note: 'El récord de más escaleras subidas en bicicleta (2.008) lo lograron Javier Zapata (Colombia), Xavi Casas (Andorra) y Zhang Jincheng (China), subiendo los 88 pisos de la Torre Jin Mao en Shanghái.',
-    image: 'Javier con la bandera de Colombia frente a la Torre Jin Mao, Shanghái, diciembre de 2007',
   },
   {
     id: 'guatape',
@@ -186,7 +190,6 @@ export const records: RecordClimb[] = [
     time: '43 min 40 s',
     highlight: 'Récord en escenario natural',
     note: 'Transmitido en directo por Teleantioquia.',
-    image: 'Javier subiendo en bicicleta la escalera de la Piedra del Peñol en Guatapé, Antioquia, 2010',
   },
 ];
 
@@ -200,7 +203,9 @@ export const services = [
     kicker: 'Para empresas y equipos',
     text: 'Una conferencia diferente, divertida y convocante: valores como la disciplina, la constancia y la confianza, demostrados en vivo sobre la bicicleta.',
     href: '/conferencias/',
-    image: 'Javier en tarima frente a un auditorio lleno, saltando con la bicicleta sobre una barra durante una conferencia corporativa',
+    image: 'Javier salta con la bicicleta sobre una barra en la tarima de una conferencia',
+    photo: fotoConferencias,
+    position: '50% 40%',
   },
   {
     id: 'shows',
@@ -208,7 +213,9 @@ export const services = [
     kicker: 'Para eventos y marcas',
     text: 'Grandes espectáculos deportivos de Biketrial: saltos, equilibrio y obstáculos a pocos metros del público, en tarima o al aire libre.',
     href: '/shows/',
-    image: 'Javier haciendo un show de Biketrial en una plazoleta, rodeado de público que lo graba con el celular',
+    image: 'Javier en el aire sobre la bicicleta durante un show, con el público sentado en mesas mirando',
+    photo: fotoShows,
+    position: '50% 35%',
   },
   {
     id: 'biografia',
@@ -217,6 +224,8 @@ export const services = [
     text: 'Del BMX a los 9 años al Biketrial y a los rascacielos: la historia del único colombiano con cinco récords Guinness oficiales.',
     href: '/quien-soy/',
     image: 'Javier en el aire con la bicicleta sobre una roca, cielo nublado de fondo',
+    photo: fotoBiografia,
+    position: '50% 30%',
   },
 ];
 
@@ -273,27 +282,24 @@ export const shows = {
 /* ------------------------------------------------------------------
    Patrocinadores (franja «Nuestros Patrocinadores»)
 ------------------------------------------------------------------- */
-export const sponsors = [
+/** Logos en src/assets/logos/. GW, Oakley y Maxxis aún no tienen archivo: se muestran como texto. */
+export const sponsors: { name: string; tagline?: string; featured?: boolean; logo?: ImageMetadata; scale?: number }[] = [
   { name: 'GW', tagline: 'Made for winners', featured: true },
   { name: 'Oakley' },
   { name: 'Maxxis' },
-  { name: 'Sanki' },
-  { name: 'Wakeup' },
-  { name: 'Dzone' },
-  { name: 'Mahalo' },
-  { name: 'Siete' },
-  { name: 'ZapataBikes' },
+  { name: 'Sanki', logo: logoSanki, scale: 1 },
+  { name: 'Wakeup', logo: logoWakeup, scale: 1.1 },
+  { name: 'Dzone', logo: logoDzone, scale: 1.15 },
+  { name: 'Mahalo', logo: logoMahalo, scale: 1.35 },
+  { name: 'Siete', logo: logoSiete, scale: 1.2 },
+  { name: 'ZapataBikes', logo: logoZapataBikes, scale: 0.9 },
 ];
 
 /* ------------------------------------------------------------------
    Videos (canal de YouTube)
    Agrega el ID de cada video de YouTube (lo que va después de «v=»).
+   Mientras no haya ID, se muestra la foto de portada con el aviso.
 ------------------------------------------------------------------- */
-export const videos: { id: string; title: string; kind: 'Presentación' | 'Entrenamiento' | 'Récord'; image: string }[] = [
-  { id: '', title: 'Conferencia con demostración en vivo', kind: 'Presentación', image: 'Fotograma de una conferencia: Javier en tarima con micrófono y bicicleta' },
-  { id: '', title: 'Ascenso a la Torre Jin Mao, Shanghái', kind: 'Récord', image: 'Fotograma del ascenso en la escalera de la Torre Jin Mao' },
-  { id: '', title: 'Sesión de entrenamiento de Biketrial', kind: 'Entrenamiento', image: 'Fotograma de Javier saltando entre rocas en un entrenamiento' },
-  { id: '', title: 'Récord en la Piedra del Peñol', kind: 'Récord', image: 'Fotograma de la subida a la Piedra del Peñol, Guatapé' },
-  { id: '', title: 'Show de Biketrial en evento de marca', kind: 'Presentación', image: 'Fotograma de un show en plazoleta con público alrededor' },
-  { id: '', title: 'Trucos urbanos en Medellín', kind: 'Entrenamiento', image: 'Fotograma de Javier sobre una baranda en una calle de Medellín' },
+export const videos: { id: string; title: string; kind: string }[] = [
+  { id: '', title: 'Presentaciones y entrenamientos', kind: 'Video destacado' },
 ];

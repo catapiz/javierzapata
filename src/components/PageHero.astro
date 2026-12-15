@@ -3,6 +3,7 @@
  * Encabezado de las páginas internas (Biografía, Shows, Conferencias…).
  */
 import Photo from './ui/Photo.astro';
+import type { ImageMetadata } from 'astro';
 
 interface Props {
   eyebrow: string;
@@ -10,17 +11,23 @@ interface Props {
   accent?: string;
   intro?: string;
   image: string;
+  src?: ImageMetadata;
+  position?: string;
 }
 
-const { eyebrow, title, accent, intro, image } = Astro.props;
+const { eyebrow, title, accent, intro, image, src, position } = Astro.props;
 const parts = accent && title.includes(accent) ? title.split(accent) : [title];
 ---
 
 <section class="grain relative isolate overflow-hidden bg-ink-950 pt-36 pb-16 sm:pt-44 sm:pb-24">
   <div class="absolute inset-0 -z-10">
-    <Photo label={image} ratio="size-full" class="page-hero-photo" loading="eager" sizes="100vw" />
-    <div class="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/30"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-transparent"></div>
+    <!-- En escritorio la foto ocupa la derecha para que el titular no tape a Javier -->
+    <div class="absolute inset-0 lg:left-[34%]">
+      <Photo src={src} position={position} label={image} ratio="size-full" class="page-hero-photo" loading="eager" sizes="(min-width: 1024px) 66vw, 100vw" />
+      <div class="absolute inset-0 hidden bg-gradient-to-r from-ink-950 via-ink-950/40 via-30% to-transparent to-65% lg:block"></div>
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink-950/95 via-ink-950/80 to-ink-950/35 lg:hidden"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-ink-950/40"></div>
   </div>
   <div class="container-x relative z-[2]">
     <p class="eyebrow text-signal-400" data-reveal>{eyebrow}</p>

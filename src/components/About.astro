@@ -3,6 +3,10 @@ import Button from './ui/Button.astro';
 import Photo from './ui/Photo.astro';
 import Icon from './ui/Icon.astro';
 import { site, biography } from '../data/site';
+import fotoMirador from '../assets/images/medellin-mirador.webp';
+import fotoMontacargas from '../assets/images/salto-montacargas.webp';
+import fotoLuces from '../assets/images/parque-de-las-luces.webp';
+import fotoSkyline from '../assets/images/salto-skyline.webp';
 ---
 
 <section id="quien-soy" class="relative bg-ink-950 py-24 sm:py-32" aria-labelledby="about-title">
@@ -10,25 +14,36 @@ import { site, biography } from '../data/site';
     <!-- Mosaico de fotos (como en el sitio actual, pero en retícula editorial) -->
     <div class="relative grid h-[30rem] grid-cols-6 grid-rows-6 gap-3 sm:h-[38rem] lg:col-span-7 lg:h-[44rem] lg:gap-4" data-reveal>
       <Photo
-        label="Javier sobre la bicicleta en un mirador con Medellín de fondo, día despejado"
+        src={fotoMirador}
+        label="Javier sobre la bicicleta en un mirador con Medellín de fondo"
         ratio="aspect-auto"
         class="col-span-4 row-span-4 rounded-3xl"
+        sizes="(min-width: 1024px) 38vw, 66vw"
+        position="40% 50%"
       />
       <Photo
-        label="Javier subiendo en bicicleta una escalera exterior de un edificio de vidrio, toma en contrapicado"
+        src={fotoMontacargas}
+        label="Javier en equilibrio sobre los montacargas de una bodega, toma en contrapicado"
         ratio="aspect-auto"
         class="col-span-2 row-span-3 rounded-3xl"
+        sizes="(min-width: 1024px) 19vw, 33vw"
+        position="45% 40%"
       />
       <Photo
-        label="Detalle de las manos de Javier en el manubrio y el casco, fondo urbano desenfocado"
+        src={fotoLuces}
+        label="Javier en el Parque de las Luces (Plaza Cisneros), Medellín"
         ratio="aspect-auto"
         class="col-span-2 row-span-3 rounded-3xl"
-        tone="signal"
+        sizes="(min-width: 1024px) 19vw, 33vw"
+        position="50% 55%"
       />
       <Photo
-        label="Javier en equilibrio entre los postes del Parque de las Luces (Plaza Cisneros), Medellín"
+        src={fotoSkyline}
+        label="Javier salta con la bicicleta sobre la ciudad, cielo nublado"
         ratio="aspect-auto"
         class="col-span-4 row-span-2 rounded-3xl"
+        sizes="(min-width: 1024px) 38vw, 66vw"
+        position="50% 30%"
       />
       <div
         class="absolute -bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-bone/10 bg-ink-900/90 px-4 py-3 shadow-2xl backdrop-blur sm:left-10"

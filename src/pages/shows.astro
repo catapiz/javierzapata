@@ -10,12 +10,17 @@ import Photo from '../components/ui/Photo.astro';
 import Icon from '../components/ui/Icon.astro';
 import Button from '../components/ui/Button.astro';
 import { shows, site, whatsappLink } from '../data/site';
+import fotoHero from '../assets/images/shows-carpa.webp';
+import fotoTarima from '../assets/images/shows-tarima-jz.webp';
+import fotoPlazoleta from '../assets/images/shows-plazoleta.webp';
+import fotoPublico from '../assets/images/shows-publico-mesas.webp';
+import fotoVoluntario from '../assets/images/shows-salto-voluntario.webp';
 
 const gallery = [
-  { label: 'Javier saltando de un muro a otro en plena plazoleta, público alrededor grabando con el celular', cls: 'col-span-2 row-span-2' },
-  { label: 'Primer plano de la bicicleta de Biketrial en equilibrio sobre la rueda trasera', cls: '' },
-  { label: 'Niños aplaudiendo durante un show en un colegio', cls: '' },
-  { label: 'Javier pasando sobre un voluntario acostado en el piso durante un show de marca', cls: 'col-span-2' },
+  { src: fotoTarima, label: 'Javier salta desde la tarima con su logo durante un show al aire libre', cls: 'col-span-2 row-span-2', position: '50% 40%' },
+  { src: fotoPlazoleta, label: 'Show de Biketrial en una plazoleta con palmeras y cientos de personas', cls: '', position: '55% 50%' },
+  { src: fotoPublico, label: 'Javier sobre la bicicleta frente al público sentado en mesas', cls: '', position: '55% 40%' },
+  { src: fotoVoluntario, label: 'Javier salta sobre un voluntario acostado en el piso durante un show de marca', cls: 'col-span-2', position: '50% 55%' },
 ];
 ---
 
@@ -30,7 +35,9 @@ const gallery = [
     title="Biketrial que se queda en la memoria"
     accent="memoria"
     intro={shows.lead}
-    image="Javier en el aire sobre una tarima con luces, público alrededor y logos de marca de fondo"
+    image="Javier en el aire bajo una carpa durante un show, con el público alrededor"
+    src={fotoHero}
+    position="55% 45%"
   />
 
   <section class="bg-ink-950 py-20 sm:py-28" aria-labelledby="shows-title">
@@ -47,7 +54,7 @@ const gallery = [
         </div>
       </div>
       <div class="grid auto-rows-[9rem] grid-cols-3 gap-3 sm:auto-rows-[12rem] lg:col-span-7">
-        {gallery.map((g) => <Photo label={g.label} ratio="aspect-auto" class:list={['rounded-3xl', g.cls]} data-reveal />)}
+        {gallery.map((g) => <Photo src={g.src} position={g.position} label={g.label} ratio="aspect-auto" sizes="(min-width: 1024px) 40vw, 66vw" class:list={['rounded-3xl', g.cls]} data-reveal />)}
       </div>
     </div>
   </section>

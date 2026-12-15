@@ -1,9 +1,10 @@
 ---
 /**
- * Logotipo tipográfico: monograma «JZ» + nombre en itálica condensada,
- * inspirado en la firma del logo actual.
- * [IMAGEN: logotipo original «JZ javier zapata» en SVG blanco — reemplazar este bloque si se quiere el trazo exacto]
+ * Logotipo original «JZ javier zapata», vectorizado a SVG
+ * (src/assets/logos/javier-zapata.svg). Toma el color del texto (currentColor).
  */
+import logoSvg from '../assets/logos/javier-zapata.svg?raw';
+
 interface Props {
   class?: string;
 }
@@ -12,20 +13,18 @@ const { class: className } = Astro.props;
 
 <a
   href="/"
-  class:list={['group inline-flex items-center gap-3 text-bone', className]}
+  class:list={['group inline-flex flex-col justify-center text-bone', className]}
   aria-label="Javier Zapata, ir al inicio"
 >
-  <span
-    class="relative grid size-10 place-items-center rounded-xl border border-bone/15 bg-bone/[0.04] font-display text-[1.05rem] font-black italic tracking-[-0.06em] transition-colors duration-300 group-hover:border-signal-500 group-hover:bg-signal-500"
-    style="font-stretch: 90%"
-    aria-hidden="true"
-  >
-    JZ
-  </span>
-  <span class="flex flex-col leading-none">
-    <span class="font-display text-[1.28rem] font-extrabold italic tracking-[-0.02em] lowercase" style="font-stretch: 85%; word-spacing: 0.12em">
-      javier zapata
-    </span>
-    <span class="mt-1 hidden text-[0.62rem] font-medium sm:block tracking-[0.24em] text-ink-400 uppercase">Biketrial · Récords Guinness</span>
+  <span class="logo-mark block h-9 w-auto transition-colors duration-300 group-hover:text-white sm:h-10" set:html={logoSvg} />
+  <span class="mt-1 hidden pl-[0.2rem] text-[0.58rem] font-medium tracking-[0.26em] text-ink-400 uppercase sm:block">
+    Biketrial · Récords Guinness
   </span>
 </a>
+
+<style>
+  .logo-mark :global(svg) {
+    height: 100%;
+    width: auto;
+  }
+</style>

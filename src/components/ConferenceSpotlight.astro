@@ -3,6 +3,7 @@ import Button from './ui/Button.astro';
 import Photo from './ui/Photo.astro';
 import Icon from './ui/Icon.astro';
 import { conference, whatsappLink } from '../data/site';
+import fotoSalto from '../assets/images/conferencia-salto-barra.webp';
 ---
 
 <section id="conferencia" class="grain relative isolate overflow-hidden bg-ink-900 py-24 sm:py-32" aria-labelledby="talk-title">
@@ -10,10 +11,12 @@ import { conference, whatsappLink } from '../data/site';
     <div class="lg:col-span-6 lg:order-2">
       <div class="relative">
         <Photo
-          label="Javier con micrófono de diadema hablando al público desde la tarima, auditorio corporativo lleno, luz cálida"
+          src={fotoSalto}
+          label="Javier salta con la bicicleta sobre una barra frente al público de una conferencia"
           ratio="aspect-[5/6]"
           class="rounded-[2rem]"
-          labelAt="top"
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          position="50% 30%"
           data-reveal
         />
         <!-- Tarjeta flotante con la promesa -->

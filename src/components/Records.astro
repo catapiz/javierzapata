@@ -8,6 +8,7 @@ import Photo from './ui/Photo.astro';
 import Icon from './ui/Icon.astro';
 import SectionHeading from './ui/SectionHeading.astro';
 import { records } from '../data/site';
+import fotoAzotea from '../assets/images/salto-azotea.webp';
 
 interface Props {
   /** Muestra el encabezado de sección (en /quien-soy/ va su propio título) */
@@ -24,6 +25,8 @@ const fmt = (n: number) => n.toLocaleString('es-CO');
 
 <section id={id} class="blueprint relative overflow-hidden bg-ink-950 py-24 sm:py-32" aria-labelledby={`${id}-title`}>
   <div class="container-x">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+    <div class="lg:col-span-7">
     {
       heading ? (
         <SectionHeading
@@ -39,6 +42,18 @@ const fmt = (n: number) => n.toLocaleString('es-CO');
       )
     }
     {heading && <h2 id={`${id}-title`} class="sr-only">Récords</h2>}
+    </div>
+    <div class="lg:col-span-5" data-reveal>
+      <Photo
+        src={fotoAzotea}
+        label="Javier salta con la bicicleta en la azotea de un edificio, con la ciudad y las montañas al fondo"
+        ratio="aspect-[16/10]"
+        class="rounded-[2rem]"
+        sizes="(min-width: 1024px) 34vw, 100vw"
+        position="50% 45%"
+      />
+    </div>
+    </div>
 
     <div class="records mt-14 grid gap-8 lg:grid-cols-12 lg:gap-10" data-records data-reveal>
       <!-- Skyline -->
@@ -103,10 +118,10 @@ const fmt = (n: number) => n.toLocaleString('es-CO');
               id={`${id}-panel-${r.id}`}
               aria-labelledby={`${id}-tab-${r.id}`}
               hidden={i !== defaultIndex}
-              class="record-panel overflow-hidden rounded-3xl border border-bone/10 bg-ink-900"
+              class="record-panel relative overflow-hidden rounded-3xl border border-bone/10 bg-ink-900"
             >
-              <Photo label={r.image} ratio="aspect-[16/9]" />
-              <div class="p-6 sm:p-8">
+              <span class="numeric pointer-events-none absolute -top-4 -right-2 text-[9rem] leading-none font-black text-bone/[0.04]" aria-hidden="true">{r.year}</span>
+              <div class="relative p-6 sm:p-8">
                 {r.highlight && <p class="eyebrow text-signal-400">{r.highlight}</p>}
                 <h3 class="display mt-4 text-[2.6rem] sm:text-5xl">{r.name}</h3>
                 <p class="mt-2 flex items-center gap-2 text-ink-300">

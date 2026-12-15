@@ -2,8 +2,9 @@
 /**
  * Video de YouTube con «fachada»: muestra la miniatura y solo carga el
  * reproductor (iframe) al hacer clic. Mantiene el sitio rápido.
- * Sin ID todavía, muestra un marcador [IMAGEN: …].
+ * Sin ID todavía, muestra la foto de portada con el aviso.
  */
+import type { ImageMetadata } from 'astro';
 import Photo from './ui/Photo.astro';
 import Icon from './ui/Icon.astro';
 
@@ -11,10 +12,12 @@ interface Props {
   id: string;
   title: string;
   kind: string;
-  image: string;
+  /** Portada mientras no haya ID */
+  poster?: ImageMetadata;
+  posterAlt?: string;
   class?: string;
 }
-const { id, title, kind, image, class: className } = Astro.props;
+const { id, title, kind, poster, posterAlt = title, class: className } = Astro.props;
 ---
 
 <article class:list={['group', className]}>
@@ -42,7 +45,11 @@ const { id, title, kind, image, class: className } = Astro.props;
           </span>
         </button>
       ) : (
-        <Photo label={`${image} (falta el ID del video de YouTube)`} ratio="aspect-video">
+        <Photo src={poster} label={posterAlt} ratio="aspect-video" sizes="(min-width: 1024px) 64rem, 100vw">
+          <span class="absolute inset-0 bg-ink-950/45" />
+          <span class="absolute bottom-4 left-4 z-[2] rounded-full bg-ink-950/80 px-3 py-1.5 text-xs text-ink-300 backdrop-blur">
+            Video pendiente: agrega el ID de YouTube en src/data/site.ts
+          </span>
           <span class="absolute inset-0 z-[2] grid place-items-center">
             <span class="grid size-16 place-items-center rounded-full border border-bone/25 bg-ink-950/40 text-bone backdrop-blur transition-all duration-300 group-hover:scale-110 group-hover:border-signal-500 group-hover:bg-signal-500">
               <Icon name="play" class="size-6 translate-x-0.5" />

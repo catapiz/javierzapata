@@ -10,6 +10,8 @@ import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import Photo from '../components/ui/Photo.astro';
 import Icon from '../components/ui/Icon.astro';
 import { biography, site, sponsors } from '../data/site';
+import fotoCalle from '../assets/images/biografia-calle.webp';
+import fotoPuente from '../assets/images/biografia-puente.webp';
 
 const timeline = [
   { year: 'A los 9 años', title: 'Empieza en el BMX', text: 'Innumerables títulos nacionales e internacionales hasta 1995.' },
@@ -32,7 +34,9 @@ const timeline = [
     title="¿Quién soy?"
     accent="soy"
     intro={site.role}
-    image="Javier inclinado sobre la rueda trasera de su bicicleta en una calle colorida de pueblo antioqueño, luz de tarde"
+    image="Javier inclinado sobre la rueda de su bicicleta en una calle colorida de pueblo antioqueño"
+    src={fotoCalle}
+    position="50% 40%"
   />
 
   <!-- Biografía -->
@@ -61,8 +65,11 @@ const timeline = [
       <div class="lg:col-span-5">
         <div class="lg:sticky lg:top-28">
           <Photo
-            label="Javier rodando sobre la baranda de un puente atirantado en Medellín, foto en blanco y negro"
+            src={fotoPuente}
+            label="Javier rodando sobre la baranda de un puente atirantado en Medellín"
             ratio="aspect-[4/5]"
+            sizes="(min-width: 1024px) 34vw, 100vw"
+            position="42% 50%"
             class="rounded-[2rem]"
             data-reveal
           />

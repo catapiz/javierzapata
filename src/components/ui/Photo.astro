@@ -26,6 +26,8 @@ interface Props {
   tone?: 'ink' | 'signal';
   /** Dónde va la etiqueta del marcador */
   labelAt?: 'top' | 'bottom';
+  /** Encuadre de la foto (object-position), p. ej. "50% 30%" */
+  position?: string;
   [key: string]: unknown;
 }
 
@@ -39,8 +41,12 @@ const {
   quiet = false,
   tone = 'ink',
   labelAt = 'bottom',
+  position,
   ...rest
 } = Astro.props;
+
+// Tamaños a generar: nunca más grandes que el original.
+const widths = src ? [...new Set([480, 800, 1200, 1800].filter((w) => w < src.width).concat(src.width))] : [];
 ---
 
 <figure class:list={['relative overflow-hidden', ratio, className]} {...rest}>
@@ -51,8 +57,9 @@ const {
         alt={label}
         loading={loading}
         sizes={sizes}
-        widths={[480, 800, 1200, 1800]}
+        widths={widths}
         class="absolute inset-0 size-full object-cover"
+        style={position ? `object-position: ${position}` : undefined}
       />
     ) : (
       <div
